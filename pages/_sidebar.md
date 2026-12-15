@@ -13,7 +13,7 @@
 - **Resources**
   - [Media kit](resources.md)
 - **Interventions**
-  - [Showcase our interventions](interventions.md)
+  - [Our interventions](/interventions ':ignore')
 - **The Design Centre**
   - [Past calls](/calls ':ignore')
   - [Catalyst project](/catalyst ':ignore')
