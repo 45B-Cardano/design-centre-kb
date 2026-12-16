@@ -17,8 +17,8 @@ Ready to contribute? **Here's what you can do next:**
 
 - Review the design resources most relevant to your role (designer, developer
   or product builder), and give us your feedback [in this document](https://docs.google.com/document/d/1MG8JPkPxHrvcE_DayIe1gRwv60uZh6roAVfh6v1NCuc/edit?tab=t.0#heading=h.f08pg5osewdr).
-- Subscribe to the calendars of our [regular calls](https://luma.com/45B-Open-hours)
-  or [main events](https://luma.com/45B-Events) to connect with the community.
+- Subscribe to the [Design Centre calendar](https://meet.45b.io/calendar/design),
+  or see [all 45B events](https://meet.45b.io/), to connect with the community.
 - Explore how 45B might support your project through our
   [interventions](interventions.md).
 - Share your own design challenges and learnings, and connect with us through
