@@ -8,6 +8,7 @@
   - [Join our calls](join-calls.md)
 - **Articles**
   - [Lay of the land](lay-of-the-land.md)
+  - [Beyond UCD](beyond-ucd.md)
   - [Basic concepts](basic-concepts.md)
   - [Articles in preparation](articles.md)
 - **Resources**
