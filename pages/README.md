@@ -12,19 +12,10 @@ you to explore the contents and content placeholders in this knowledgebase.
 
 ## What is here
 
-- **[Join our calls](join-calls.md)** — the calls, spaces and livestreams that
-  drive the project, and how to take part. The recordings are on
-  [Past calls](/calls ':ignore').
-- **[Lay of the land](lay-of-the-land.md)** — what already exists for Design and
-  UI/UX, on Cardano and beyond.
-- **[Basic concepts](basic-concepts.md)** and
-  **[articles in preparation](articles.md)** — the topics this knowledgebase
-  will cover.
-- **[Media kit](resources.md)** — logos, fonts, colours and guidelines.
-- **[Interventions](interventions.md)** — Design support for selected Cardano
-  projects, and how to apply.
-- **[Catalyst project](/catalyst ':ignore')** — the funded proposal behind the
-  Design Centre, and its milestone reports.
+- **[Join our calls](join-calls.md)**: how to take part. Recordings are on [Past calls](/calls ':ignore').
+- **[Basic concepts](basic-concepts.md)**: ADA, tokens and transactions, explained for designers.
+- **[Articles](lay-of-the-land.md)**: what already exists for Design and UI/UX, on Cardano and beyond, and what is coming.
+- **[Media kit](resources.md)**: our style guide and media kit, as a reference.
 
 We look forward to your participation and input in this project, and to
 discussing and bettering Design and UI/UX on Cardano together.

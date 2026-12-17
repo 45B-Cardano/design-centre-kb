@@ -6,16 +6,10 @@
 - **Getting started**
   - [Welcome](/)
   - [Join our calls](join-calls.md)
+  - [Basic concepts](basic-concepts.md)
 - **Articles**
   - [Lay of the land](lay-of-the-land.md)
   - [Beyond UCD](beyond-ucd.md)
-  - [Basic concepts](basic-concepts.md)
   - [Articles in preparation](articles.md)
 - **Resources**
   - [Media kit](resources.md)
-- **Interventions**
-  - [Our interventions](/interventions ':ignore')
-- **The Design Centre**
-  - [Past calls](/calls ':ignore')
-  - [Catalyst project](/catalyst ':ignore')
-  - [design.45b.io](/ ':ignore')
