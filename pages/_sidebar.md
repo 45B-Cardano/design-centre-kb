@@ -9,6 +9,7 @@
   - [Basic concepts](basic-concepts.md)
 - **Articles**
   - [Lay of the land](lay-of-the-land.md)
+    - [The two videos](lay-of-the-land-videos.md)
   - [Beyond UCD](beyond-ucd.md)
   - [Articles in preparation](articles.md)
 - **Resources**

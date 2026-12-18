@@ -14,6 +14,8 @@ The challenge in Web3 and blockchain design differs fundamentally from tradition
 
 User-centric design in Web3 also acknowledges a critical reality: **users should never feel apprehensive about their interactions with these systems**. Whether handling cryptocurrency, signing transactions, or participating in decentralized governance, **clarity and confidence** are prerequisites for adoption. This is where the expertise of design professionals becomes invaluable to blockchain communities.
 
+?> **Watch or read it:** [the two videos](lay-of-the-land-videos.md) explain user-centred design and the 10 usability heuristics in about two minutes each, scene by scene.
+
 ### The Pillars of User-Centric Design in Web3
 
 User-centric design (UCD) is an iterative process where designers focus on users and their needs at every phase of development. In Web3 environments, this approach becomes even more critical due to the inherent complexity of blockchain interactions and the high stakes involved in financial transactions.
