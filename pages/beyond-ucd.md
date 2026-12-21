@@ -318,3 +318,5 @@ Across all of the above, three directions give the most return to Cardano builde
 3. **Safety UX and seedless onboarding** (sections 5 and 8). Readable transaction previews and passkey-based onboarding are how self-custody reaches people who will never write down 24 words.
 
 These are the candidates for our upcoming [calls](join-calls.md) and articles. If you build on Cardano and one of them is your problem today, [come and tell us](https://45b.io/#links).
+
+?> **Next:** [Products vs Apps](products-vs-apps.md), what keeps a product running once the first grant is spent.
