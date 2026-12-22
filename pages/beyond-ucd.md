@@ -12,7 +12,7 @@ We researched this live on [call #20](/calls ':ignore') (2026/12/16), with an AI
 
 <div class="hvideo">
 <iframe src="/explainers/beyond-ucd/" title="Beyond UCD: a quick tour of the nine sections" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
-<ol class="hvideo-chapters">
+<ol class="hvideo-chapters" data-end="154.39">
 <li data-t="21.33"><span class="n">1</span>Process and strategy</li>
 <li data-t="38.04"><span class="n">2</span>Behavior and cognition</li>
 <li data-t="52.57"><span class="n">3</span>Accessibility and inclusion</li>
