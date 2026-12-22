@@ -1,4 +1,4 @@
-# The two videos: UCD and the 10 heuristics
+# User-Centered Design and 10 UI Design usability heuristics
 
 Two short explainers made for the Cardano Design Centre calls, on two foundations from [Lay of the land](lay-of-the-land.md): user-centric design and Nielsen's usability heuristics. Play a video, or read it scene by scene: click a scene to play from there.
 

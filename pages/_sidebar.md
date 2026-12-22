@@ -9,7 +9,7 @@
   - [Basic concepts](basic-concepts.md)
 - **Articles**
   - [Lay of the land](lay-of-the-land.md)
-    - [The two videos](lay-of-the-land-videos.md)
+    - [UCD and Usability](ucd-and-usability.md)
   - [Beyond UCD](beyond-ucd.md)
   - [Products vs Apps](products-vs-apps.md)
   - [Articles in preparation](articles.md)
