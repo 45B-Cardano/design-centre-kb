@@ -36,4 +36,6 @@ This repository holds the text and its images. The site around it (page shell, r
 
 ## Licence
 
-Being chosen. Until `LICENSE` holds a licence, all rights are reserved by 45B - Cardano Enablement.
+[Apache License 2.0](LICENSE), for the text, images and everything else in this repository. You may use, change and share it, commercially too, as long as you include the licence and the `NOTICE` file and say what you changed. Contributions come in under the same licence.
+
+It does not cover 45B's name and logos, or the outside sources the articles quote and link to.
