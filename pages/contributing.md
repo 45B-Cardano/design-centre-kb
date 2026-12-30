@@ -1,0 +1,25 @@
+# Contributions welcome
+
+This knowledgebase is open source. Its articles are on GitHub, where anyone can suggest a change: **[github.com/45B-Cardano/design-centre-kb](https://github.com/45B-Cardano/design-centre-kb)**.
+
+## How to contribute
+
+- **Fix something small.** A typo, a broken link or an outdated fact: edit the page on GitHub and open a pull request.
+- **Suggest something bigger.** For a new article, a missing topic or a translation, [open an issue](https://github.com/45B-Cardano/design-centre-kb/issues) first, so we can agree on where it fits.
+- **Not on GitHub?** Bring it to one of our [calls](join-calls.md), or write to us through [our channels](https://45b.io/#links).
+
+We review every change before it goes in. Accepted ones appear here the next time we publish the site.
+
+## Why this part is open
+
+The knowledgebase was funded by the Cardano community through Project Catalyst, and it is meant to be used, corrected and built on. It gets better when designers and builders add what they have learned. Every change is also public, so anyone can see how it grew from one milestone to the next.
+
+## What we manage ourselves
+
+The rest of design.45b.io is run by 45B internally:
+
+- **Interventions.** Projects share unreleased designs and private material with us. We publish the results on [Interventions](/interventions ':ignore').
+- **Calls and recordings.** They involve the people who take part, so we handle the editing and publishing. You can watch them on [Past calls](/calls ':ignore').
+- **The site itself.** The code behind the pages, sign-in and videos is shared with 45B's other sites and maintained by our team.
+
+If something there needs fixing, [tell us](https://45b.io/#links) and we'll take care of it.

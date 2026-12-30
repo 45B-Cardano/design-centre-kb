@@ -16,3 +16,5 @@
   - [Articles in preparation](articles.md)
 - **Resources**
   - [Media kit](resources.md)
+- **Contribute**
+  - [Contributions welcome](contributing.md)
