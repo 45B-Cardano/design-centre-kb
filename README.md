@@ -1,27 +1,39 @@
-# Cardano Design Centre knowledgebase (design.45b.io/pages)
+# Cardano Design Centre knowledgebase
 
-The knowledgebase of 45B - Cardano Enablement's Cardano Design Centre, served at **https://design.45b.io/pages/**: design and UI/UX on Cardano. Plain markdown, rendered in the browser by [Docsify](https://docsify.js.org/). It was first published as a Docusaurus site at design.45b.io and moved to this format in November 2026. The Design Centre was funded by Project Catalyst.
+Articles and resources about design, UI/UX and product thinking on Cardano, by 45B - Cardano Enablement. Read it at **https://design.45b.io/pages/**.
 
-**This repository is meant to be open-sourced.** It holds only material that is public by design. The interventions in supported projects are not part of it: they are pages of the design.45b.io portal.
+It is plain markdown, rendered in the browser by [Docsify](https://docsify.js.org/). The Design Centre is funded by [Project Catalyst](https://projectcatalyst.io/funds/13/cardano-open-ecosystem/45b-cardano-design-center-to-supporting-projects) (Fund 13, project #1300014).
 
-## What is in it
+## The articles, by Catalyst milestone
 
-- `pages/` - the tree served at `/pages/`, exactly as it appears on the site: `README.md` (the home page), one `<page>.md` per page, `_sidebar.md` (the navigation: `- **Section**` lines and `- [Title](page.md)` links). English only for now; another language would be a folder per locale (`pt/`, …) with the same file names.
-  - Exercises and diagrams are fenced JSON blocks, ` ```quiz ` and ` ```diagram `. Callouts are Docsify's `?>` / `!>`; never GitHub's `> [!WARNING]`.
-  - Images the pages use go in `pages/img/` (none yet), linked relatively.
-- `LICENSE` - see "Licence" below.
+| Milestone | New article | Also delivered | What changed |
+|---|---|---|---|
+| 3 | [Beyond UCD](pages/beyond-ucd.md) | [UCD and Usability](pages/ucd-and-usability.md): two explainer videos. [Basic concepts](pages/basic-concepts.md), written in full. The media kit in [Resources](pages/resources.md) | [ms2...ms3](../../compare/ms2...ms3) |
+| 4 | [Products vs Apps](pages/products-vs-apps.md) | Beyond UCD gets its video tour | [ms3...ms4](../../compare/ms3...ms4) |
+| 5 | [Products that last](pages/products-that-last.md) | Three explainers inside the article | [ms4...ms5](../../compare/ms4...ms5) |
 
-## How it is served
+The tags `ms2` to `ms5` mark the knowledgebase at each milestone. `ms2` is the content reported for Milestone 2, after its move from the earlier Docusaurus site to this format.
 
-The page shell (`index.html`: masthead, Docsify configuration, `assets/kb-design.css`) and the renderer (`assets/kb.js`, `assets/kb.css`, from 45B's shared core) belong to the design.45b.io portal, not to this repository. The portal serves the shell and this repository's `pages/` under one URL, `/pages/`:
+## Contributing
 
-- **Locally** (the portal's Docker stack, `design-45b/`): nginx looks for a file in the portal's `public/pages/` first, then in this repository's `pages/` (mounted read-only).
-- **On the web host**: the portal's deploy uploads `pages/` into the same `public/pages/` folder as the shell.
+Corrections, better sources, missing topics and translations are all welcome.
 
-## Working on it
+- **Something small:** edit the page on GitHub and open a pull request.
+- **Something bigger,** such as a new article or section: open an issue first, so we can agree on where it fits.
 
-Edit the markdown, commit here.
+We review every change, and accepted ones reach the site the next time we publish it. You can also bring your idea to one of our [calls](https://meet.45b.io/calendar/design).
+
+## How it is organised
+
+- `pages/<page>.md`: one file per page. `pages/README.md` is the home page and `pages/_sidebar.md` the navigation.
+- `pages/img/`: images, linked relatively.
+- Quizzes and diagrams are fenced JSON blocks, ` ```quiz ` and ` ```diagram `. Callouts are Docsify's `?>` and `!>`, not GitHub's `> [!WARNING]`.
+- English only for now. A translation would be a folder per language (`pages/pt/`, …) with the same file names.
+
+## What is not here
+
+This repository holds the text and its images. The site around it (page shell, renderer, call recordings, video and audio files) and our work with supported projects are run by 45B separately. Links starting with `/`, such as `/calls` or `/explainers/…`, belong to design.45b.io and do not work on GitHub.
 
 ## Licence
 
-**Not chosen yet.** The recommendation is **CC BY-SA 4.0** for the content (share and adapt with credit, under the same terms), the usual licence for open educational material. `LICENSE` is a placeholder until then; until a licence is set, all rights are reserved by 45B - Cardano Enablement.
+Being chosen. Until `LICENSE` holds a licence, all rights are reserved by 45B - Cardano Enablement.
