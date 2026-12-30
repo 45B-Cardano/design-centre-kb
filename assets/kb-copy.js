@@ -10,15 +10,16 @@
     var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     a.remove(); return ok;
   }
+  var T = window.KB_T || function (k) { return { copy: 'Copy', copied: 'Copied', select: 'Select and copy' }[k]; };   // kb-lang.js
   function wire(pre) {
     var code = pre.querySelector('code');
     if (!code || pre.querySelector('.kbcopy') || /^(quiz|diagram)$/.test(pre.dataset.lang || '')) return;
     var b = document.createElement('button'), timer;
-    b.type = 'button'; b.className = 'kbcopy'; b.textContent = 'Copy'; b.setAttribute('aria-live', 'polite');
+    b.type = 'button'; b.className = 'kbcopy'; b.textContent = T('copy'); b.setAttribute('aria-live', 'polite');
     pre.classList.add('has-copy'); pre.appendChild(b);
     function say(ok) {
-      b.textContent = ok ? 'Copied' : 'Select and copy'; b.classList.toggle('is-done', ok);
-      clearTimeout(timer); timer = setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 2000);
+      b.textContent = T(ok ? 'copied' : 'select'); b.classList.toggle('is-done', ok);
+      clearTimeout(timer); timer = setTimeout(function () { b.textContent = T('copy'); b.classList.remove('is-done'); }, 2000);
     }
     b.addEventListener('click', function () {
       var text = code.textContent.replace(/\s+$/, '') + '\n';

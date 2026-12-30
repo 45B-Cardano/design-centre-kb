@@ -37,7 +37,7 @@
       var i = -1; for (var j = 0; j < ts.length; j++) if (t >= ts[j] - 0.05) i = j;
       if (jump) {
         var ok = i >= 0 && t < end;
-        if (ok !== inRange || i !== cur) { inRange = ok; jump.hidden = !ok; if (ok) jump.textContent = 'Jump to section ' + num(i); }
+        if (ok !== inRange || i !== cur) { inRange = ok; jump.hidden = !ok; if (ok) jump.textContent = window.KB_T ? KB_T('jump', num(i)) : 'Jump to section ' + num(i); }
       }
       if (i === cur) return; cur = i;
       cards.forEach(function (c, j) { c.classList.toggle('is-now', j === i); });

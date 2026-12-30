@@ -1,0 +1,15 @@
+- **Начало**
+  - [Добро пожаловать](/ru/)
+  - [Присоединяйтесь к созвонам](join-calls.md)
+  - [Основные понятия](basic-concepts.md)
+- **Статьи**
+  - [Обзор того, что уже есть](lay-of-the-land.md)
+    - [UCD и юзабилити](ucd-and-usability.md)
+  - [За пределами UCD](beyond-ucd.md)
+  - [Продукты и приложения](products-vs-apps.md)
+  - [Продукты, которые живут долго](products-that-last.md)
+  - [Статьи в работе](articles.md)
+- **Ресурсы**
+  - [Медиакит](resources.md)
+- **Участие**
+  - [Мы рады вашему вкладу](contributing.md)

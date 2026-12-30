@@ -3,7 +3,8 @@
 
    - The faces are the core's (kb.css, 0.3.0): Audiowide for the page title
      (h1) only, Saira 600 from h2 down, Chivo body.
-   - No experimental-notice banner on this site, so its offset is zero.
+   - No banner in English, so its offset starts at zero; in the other languages
+     kb-lang.js shows one (translated by machine) and kb.js measures it.
    - The brand is the logo inline + "Design Centre", as on the PHP pages, and
      the Apply pill is the core's shining pill in green rather than learn's
      amber (2026-12-17). */
@@ -147,3 +148,25 @@ html.zoom-from-strip .zoom-view img { max-width: min(64vw, 960px); max-height: 7
 .markdown-section .kbcopy { position: absolute; top: .6rem; right: .6rem; min-height: 2.4rem; padding: .35rem 1.1rem; border-radius: 999px; border: 2px solid var(--45b-alt-accent); background: var(--45b-surface); color: var(--45b-text); font: 600 .95rem/1.25 var(--45b-font-body, "Chivo"), sans-serif; cursor: pointer; }
 .markdown-section .kbcopy:hover, .markdown-section .kbcopy:focus-visible { background: var(--45b-indigo-500, #4455BB); color: #fff; outline: none; }
 .markdown-section .kbcopy.is-done { border-color: var(--45b-green-300); }
+
+/* The language menu (kb-lang.js, 2026-12-30): a globe before the account
+   corner, with the language's name beside it where there is room. px, as the
+   rest of the bar. */
+.kbbar .kblang { margin-left: auto; font-size: 15.2px; }
+.kbbar.is-inline .kblang { margin-left: 0; }
+.kbbar .kblang > summary, .kbbar .kblang.is-on > summary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 999px;
+  background: transparent; color: rgb(var(--45b-text-rgb) / .8); font-weight: 600;
+}
+.kbbar .kblang > summary:hover, .kbbar .kblang[open] > summary { color: var(--45b-green-300); }
+.kbbar .kblang > summary:focus-visible { outline: 2px solid var(--45b-green-300); outline-offset: 2px; }
+.kblang svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.kbbar .kblang li a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; font-size: 16px; }
+@media (min-width: 48rem) { .kbbar .kblang + .site-acct { margin-left: 0; } }
+@media (max-width: 47.99rem) {
+  .kbbar { column-gap: 12px; }
+  .kblangnow { display: none; }
+}
+.kbbanner[hidden] { display: none; }
+@media (max-width: 47.99rem) { .kbbanner { padding-inline: 12px; } }

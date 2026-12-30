@@ -1,0 +1,15 @@
+- **शुरुआत**
+  - [स्वागत](/hi/)
+  - [हमारी कॉल में शामिल हों](join-calls.md)
+  - [बुनियादी अवधारणाएँ](basic-concepts.md)
+- **लेख**
+  - [मौजूदा स्थिति का जायज़ा](lay-of-the-land.md)
+    - [UCD और उपयोगिता](ucd-and-usability.md)
+  - [UCD से आगे](beyond-ucd.md)
+  - [प्रोडक्ट बनाम ऐप](products-vs-apps.md)
+  - [टिकने वाले प्रोडक्ट](products-that-last.md)
+  - [तैयार हो रहे लेख](articles.md)
+- **संसाधन**
+  - [मीडिया किट](resources.md)
+- **योगदान**
+  - [योगदान का स्वागत है](contributing.md)

@@ -1,0 +1,15 @@
+- **Kuanza**
+  - [Karibu](/sw/)
+  - [Jiunge na mazungumzo yetu](join-calls.md)
+  - [Dhana za msingi](basic-concepts.md)
+- **Makala**
+  - [Hali ilivyo sasa](lay-of-the-land.md)
+    - [UCD na urahisi wa matumizi](ucd-and-usability.md)
+  - [Zaidi ya UCD](beyond-ucd.md)
+  - [Bidhaa na programu](products-vs-apps.md)
+  - [Bidhaa zinazodumu](products-that-last.md)
+  - [Makala yanayoandaliwa](articles.md)
+- **Nyenzo**
+  - [Kifurushi cha chapa](resources.md)
+- **Changia**
+  - [Michango inakaribishwa](contributing.md)

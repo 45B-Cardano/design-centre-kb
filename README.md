@@ -68,7 +68,7 @@ To host it on your own site, upload the folder to any web server. Pages, videos 
 - `videos/`: the [code and scripts that make them](videos/README.md).
 - `index.html` and `assets/`: the page shell, the renderer (quizzes, diagrams, video chapters), styles and fonts.
 - Quizzes and diagrams are fenced JSON blocks, ` ```quiz ` and ` ```diagram `. Callouts are Docsify's `?>` and `!>`, not GitHub's `> [!WARNING]`.
-- English only for now. A translation would be a folder per language (`pages/pt/`, …) with the same file names.
+- Translations are a folder per language with the same file names: `pages/pt/`, `es/`, `fr/`, `tr/`, `ru/`, `hi/`, `ja-jp/`, `zh-tw/` and `sw/`, each with every page. The videos and their audio are in English. **They were translated by machine and nobody has proofread them yet: we are looking for community members to help.** English is the source. In a translated heading, keep the `:id=…` at the end, so links to it work in every language. A new page that is not translated yet shows in English: list the pages a language does have in `PAGES` in `assets/kb-lang.js`, and the banner says so.
 
 Reading the pages directly on GitHub works for the text, but videos, quizzes and diagrams only appear when the site is running.
 

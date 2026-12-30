@@ -16,10 +16,6 @@
 <link rel="stylesheet" href="assets/kb.css">
 <link rel="stylesheet" href="assets/kb-design.css">
 <script src="assets/45b-ui.js" defer></script>
-<script>
-  /* English only for now: stops kb.js from looking for a translated tree. */
-  try { if (!/(?:^|;\s*)l45b_ui=/.test(document.cookie)) document.cookie = 'l45b_ui=en; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
-</script>
 </head>
 <body>
 
@@ -39,13 +35,29 @@ window.$docsify = {
   basePath: 'pages/',
   loadSidebar: true, loadNavbar: false, subMaxLevel: 0,
   auto2top: true, relativePath: true, routerMode: 'hash',
-  search: { depth: 3, placeholder: 'Search', noData: 'No results.' },
+  /* A language is a folder (assets/kb-lang.js); a page it does not have shows
+     the English one. Docsify wants the languages that fall back, not 'en'. */
+  fallbackLanguages: ['pt', 'es', 'fr', 'tr', 'ru', 'hi', 'ja-jp', 'zh-tw', 'sw'],
+  search: {
+    depth: 3,
+    pathNamespaces: ['/pt', '/es', '/fr', '/tr', '/ru', '/hi', '/ja-jp', '/zh-tw', '/sw'],
+    placeholder: {
+      '/pt/': 'Pesquisar', '/es/': 'Buscar', '/fr/': 'Rechercher', '/tr/': 'Ara', '/ru/': 'Поиск',
+      '/hi/': 'खोजें', '/ja-jp/': '検索', '/zh-tw/': '搜尋', '/sw/': 'Tafuta', '/': 'Search',
+    },
+    noData: {
+      '/pt/': 'Sem resultados.', '/es/': 'Sin resultados.', '/fr/': 'Aucun résultat.', '/tr/': 'Sonuç yok.',
+      '/ru/': 'Ничего не найдено.', '/hi/': 'कोई परिणाम नहीं।', '/ja-jp/': '結果なし。', '/zh-tw/': '沒有結果。',
+      '/sw/': 'Hakuna matokeo.', '/': 'No results.',
+    },
+  },
   toc: { tocMaxLevel: 3, target: 'h2, h3' },
   plugins: [],
 };
 </script>
 <script src="assets/moved.js"></script>
 <script src="assets/local.js"></script>
+<script src="assets/kb-lang.js"></script>
 <script src="assets/kb.js"></script>
 <script src="assets/kb-video-scroll.js"></script>
 <script src="assets/kb-hvideo.js"></script>

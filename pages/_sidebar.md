@@ -1,6 +1,5 @@
-<!-- The left-hand navigation. English only (design.45b.io has no other
-     locale yet); a locale would be a folder with its own _sidebar.md, as on
-     learn.45b.io/pages (45b-core README, "Page"). Links with ':ignore' leave
+<!-- The left-hand navigation. Each language is a
+     folder with its own _sidebar.md (pt/, es/, ...): change them with this one. Links with ':ignore' leave
      the knowledgebase for the PHP pages beside it. -->
 
 - **Getting started**

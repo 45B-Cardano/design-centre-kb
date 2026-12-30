@@ -1,0 +1,15 @@
+- **Começar**
+  - [Início](/pt/)
+  - [Participa nas nossas calls](join-calls.md)
+  - [Conceitos básicos](basic-concepts.md)
+- **Artigos**
+  - [O estado da arte](lay-of-the-land.md)
+    - [UCD e usabilidade](ucd-and-usability.md)
+  - [Para lá do UCD](beyond-ucd.md)
+  - [Produtos vs. apps](products-vs-apps.md)
+  - [Produtos que duram](products-that-last.md)
+  - [Artigos em preparação](articles.md)
+- **Recursos**
+  - [Media kit](resources.md)
+- **Contribuir**
+  - [Contribuições bem-vindas](contributing.md)

@@ -1,0 +1,15 @@
+- **Başlarken**
+  - [Hoş geldiniz](/tr/)
+  - [Görüşmelerimize katılın](join-calls.md)
+  - [Temel kavramlar](basic-concepts.md)
+- **Makaleler**
+  - [Mevcut duruma genel bakış](lay-of-the-land.md)
+    - [UCD ve kullanılabilirlik](ucd-and-usability.md)
+  - [UCD'nin ötesi](beyond-ucd.md)
+  - [Ürünler ve uygulamalar](products-vs-apps.md)
+  - [Kalıcı ürünler](products-that-last.md)
+  - [Hazırlanan makaleler](articles.md)
+- **Kaynaklar**
+  - [Medya kiti](resources.md)
+- **Katkı**
+  - [Katkılarınızı bekliyoruz](contributing.md)
