@@ -8,6 +8,8 @@ This knowledgebase is open source. Its articles are on GitHub, where anyone can 
 - **Suggest something bigger.** For a new article, a missing topic or a translation, [open an issue](https://github.com/45B-Cardano/design-centre-kb/issues) first, so we can agree on where it fits.
 - **Not on GitHub?** Bring it to one of our [calls](join-calls.md), or write to us through [our channels](https://45b.io/#links).
 
+The content is under the [Apache 2.0 licence](https://github.com/45B-Cardano/design-centre-kb/blob/main/LICENSE): use it, change it and share it, with credit. What you contribute comes in under the same licence.
+
 We review every change before it goes in. Accepted ones appear here the next time we publish the site.
 
 ## Why this part is open
