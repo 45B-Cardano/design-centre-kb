@@ -28,7 +28,7 @@ This knowledgebase is one part of the [Cardano Design Centre](https://design.45b
 
 We want this to be a long-standing exercise in collaboration across the ecosystem, well beyond the funded project. Builders, designers and everyday users are all welcome: **[connect with 45B](https://links.45b.io)**.
 
-## The articles, by Catalyst milestone
+## The initial articles, by Catalyst milestone
 
 The articles are plain markdown, rendered in the browser by [Docsify](https://docsify.js.org/).
 
