@@ -248,7 +248,7 @@ UCD assumes you already know what to build. These frameworks work upstream: they
 
 **Why Web3 needs it:** Web2 analytics stop at the wallet boundary and are often blocked by privacy tools. The ledger, meanwhile, records real behavior in public.
 
-**Example:** using indexers such as Blockfrost or Koios to see how many people complete step 1 of a contract setup but never step 2, then interviewing a few of them to learn why.
+**Example:** using an indexer such as Koios to see how many people complete step 1 of a contract setup but never step 2, then interviewing a few of them to learn why.
 
 **Read:** Sam Ladner, *Mixed Methods*.
 
