@@ -1,0 +1,266 @@
+{
+ "total": 176.43,
+ "scenes": [
+  {
+   "key": "intro",
+   "start": 0.0,
+   "lines": [
+    {
+     "t": 1.5,
+     "d": 1.552,
+     "text": "Beyond user-centric design."
+    },
+    {
+     "t": 4.152,
+     "d": 3.102,
+     "text": "User-centric design asks whether one screen is usable."
+    },
+    {
+     "t": 7.704,
+     "d": 9.854,
+     "text": "This article asks bigger questions. Are we building the right product? Does it hold together across wallets, people and years? And does it stay safe when someone tries to trick the user?"
+    },
+    {
+     "t": 18.008,
+     "d": 1.97,
+     "text": "Here is a quick tour of its nine sections."
+    }
+   ]
+  },
+  {
+   "key": "s1",
+   "start": 21.33,
+   "lines": [
+    {
+     "t": 21.728,
+     "d": 0.509,
+     "text": "One."
+    },
+    {
+     "t": 22.837,
+     "d": 1.31,
+     "text": "Process and strategy."
+    },
+    {
+     "t": 24.597,
+     "d": 4.048,
+     "text": "These frameworks work before the screen, deciding what is worth building at all."
+    },
+    {
+     "t": 29.095,
+     "d": 7.599,
+     "text": "Think Double Diamond, Jobs to be Done, Lean UX, and service blueprints that find the seams between app, wallet and the real world."
+    }
+   ]
+  },
+  {
+   "key": "s2",
+   "start": 38.04,
+   "lines": [
+    {
+     "t": 38.444,
+     "d": 0.565,
+     "text": "Two."
+    },
+    {
+     "t": 39.609,
+     "d": 1.332,
+     "text": "Behavior and cognition."
+    },
+    {
+     "t": 41.391,
+     "d": 1.472,
+     "text": "How people actually decide."
+    },
+    {
+     "t": 43.313,
+     "d": 7.902,
+     "text": "Mental models, cognitive load, friction placed on purpose before irreversible actions, and trust that is neither blind nor fearful."
+    }
+   ]
+  },
+  {
+   "key": "s3",
+   "start": 52.57,
+   "lines": [
+    {
+     "t": 52.965,
+     "d": 0.585,
+     "text": "Three."
+    },
+    {
+     "t": 54.15,
+     "d": 1.472,
+     "text": "Accessibility and inclusion."
+    },
+    {
+     "t": 56.072,
+     "d": 6.035,
+     "text": "Seed phrases, tiny differences between addresses, and wallet pop-ups that time out, all shut people out."
+    },
+    {
+     "t": 62.557,
+     "d": 6.196,
+     "text": "The article covers accessibility guidelines, slow connections and low-end phones, and plain, local language."
+    }
+   ]
+  },
+  {
+   "key": "s4",
+   "start": 70.1,
+   "lines": [
+    {
+     "t": 70.503,
+     "d": 0.544,
+     "text": "Four."
+    },
+    {
+     "t": 71.647,
+     "d": 1.81,
+     "text": "Content design and UX writing."
+    },
+    {
+     "t": 73.907,
+     "d": 6.61,
+     "text": "Much of what goes wrong in Web three is a language problem: screens show ledger internals instead of what will happen."
+    },
+    {
+     "t": 80.967,
+     "d": 3.899,
+     "text": "Clear writing, and one vocabulary everywhere, becomes a safety layer."
+    }
+   ]
+  },
+  {
+   "key": "s5",
+   "start": 86.22,
+   "lines": [
+    {
+     "t": 86.616,
+     "d": 0.583,
+     "text": "Five."
+    },
+    {
+     "t": 87.799,
+     "d": 1.06,
+     "text": "Ethics and safety."
+    },
+    {
+     "t": 89.309,
+     "d": 8.582,
+     "text": "Removing deceptive patterns, showing a readable preview before anything is signed, and designing on the assumption that attackers will clone your frontend."
+    }
+   ]
+  },
+  {
+   "key": "s6",
+   "start": 99.24,
+   "lines": [
+    {
+     "t": 99.641,
+     "d": 0.554,
+     "text": "Six."
+    },
+    {
+     "t": 100.795,
+     "d": 2.688,
+     "text": "Design systems and design ops for small teams."
+    },
+    {
+     "t": 103.933,
+     "d": 6.201,
+     "text": "Design tokens, and light habits that let one or two designers support teams made up mostly of developers."
+    }
+   ]
+  },
+  {
+   "key": "s7",
+   "start": 111.48,
+   "lines": [
+    {
+     "t": 111.884,
+     "d": 0.634,
+     "text": "Seven."
+    },
+    {
+     "t": 113.118,
+     "d": 2.986,
+     "text": "Research in pseudonymous and decentralized communities."
+    },
+    {
+     "t": 116.554,
+     "d": 9.696,
+     "text": "Remote testing without revealing who you are, the public ledger as behavioral data, handled with care, and co-design through community calls and on-chain governance."
+    }
+   ]
+  },
+  {
+   "key": "s8",
+   "start": 127.6,
+   "lines": [
+    {
+     "t": 128.0,
+     "d": 0.507,
+     "text": "Eight."
+    },
+    {
+     "t": 129.107,
+     "d": 1.211,
+     "text": "Web three native shifts."
+    },
+    {
+     "t": 130.768,
+     "d": 6.447,
+     "text": "Passkeys and seedless onboarding, programmable wallets, and intents, with a look at where Cardano stands on each."
+    }
+   ]
+  },
+  {
+   "key": "s9",
+   "start": 138.56,
+   "lines": [
+    {
+     "t": 138.965,
+     "d": 0.566,
+     "text": "Nine."
+    },
+    {
+     "t": 140.131,
+     "d": 1.315,
+     "text": "Design in the AI era."
+    },
+    {
+     "t": 141.896,
+     "d": 4.965,
+     "text": "AI speeds up research and prototyping, and generative interfaces are on the way."
+    },
+    {
+     "t": 147.311,
+     "d": 5.733,
+     "text": "But nothing that moves value should rest on a generated interface alone. That still needs a human."
+    }
+   ]
+  },
+  {
+   "key": "outro",
+   "start": 154.39,
+   "lines": [
+    {
+     "t": 154.794,
+     "d": 1.145,
+     "text": "So where do we start?"
+    },
+    {
+     "t": 156.389,
+     "d": 9.076,
+     "text": "This article points to three directions: content design for Cardano's ledger model and Hydra, service blueprints, and safety with seedless onboarding."
+    },
+    {
+     "t": 165.915,
+     "d": 5.261,
+     "text": "Pick the section that matches the problem in front of you, and come to a call to tell us what is missing."
+    }
+   ]
+  }
+ ]
+}

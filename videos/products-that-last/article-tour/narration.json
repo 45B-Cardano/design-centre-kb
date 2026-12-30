@@ -1,0 +1,36 @@
+{
+ "intro": [
+  "Products that last.",
+  "How does a product keep going once the grant is spent?",
+  "This article brings together what several people told us on our Design Centre calls, and wider research.",
+  "Here is a quick tour of its nine sections."
+ ],
+ "s1": ["One.", "Good products still close.",
+  "In twenty twenty-six, well-known Cardano products closed or had to change course, and none of them gave a lack of users as the reason.",
+  "People can depend on a product without that turning into income."],
+ "s2": ["Two.", "What does sustainable mean for you?",
+  "Hobby, break-even, sustainable, or thriving.",
+  "A simple pencil test tells you where you are, as long as you count your own time."],
+ "s3": ["Three.", "Who pays, and for what?",
+  "Utility flows one way, from the infrastructure to the people at the end. Value has to flow back.",
+  "The article compares seven models: where each one fits, and where it breaks."],
+ "s4": ["Four.", "Four ways to get there.",
+  "Find revenue before you build. Build what earns soonest. Share the fee. Or learn it together.",
+  "Each one comes from someone who joined our calls."],
+ "s5": ["Five.", "Follow one fee.",
+  "When someone swaps one hundred ADA, the network earns. Everyone else earns only if somebody designed it that way."],
+ "s6": ["Six.", "Design the ask.",
+  "Asking for money is an interface.",
+  "Put it where people can see it, right after the value. Suggest an amount, and say what it pays for."],
+ "s7": ["Seven.", "Test it before you build it.",
+  "A business model is a guess until someone pays.",
+  "Show a price, open a fake door, or sell it before it's finished."],
+ "s8": ["Eight.", "Lasting is not only about money.",
+  "Lower the bills, share what is costly, keep your suppliers easy to change, and plan a good ending."],
+ "s9": ["Nine.", "Your one-page plan.",
+  "Copy it, and fill it in with your team. If you don't know something, leave it blank. The blanks are your next steps."],
+ "outro": [
+  "Start with the section that matches the problem in front of you.",
+  "And while you're here, sign up to give feedback on real Cardano projects. It takes a few minutes each time, and no design experience is needed."
+ ]
+}

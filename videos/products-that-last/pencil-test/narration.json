@@ -1,0 +1,38 @@
+{
+ "title": [
+  "The pencil test.",
+  "Will your product still be here in a year? To find out, you need a pencil, and an honest hour."
+ ],
+ "sheet": [
+  "Take two people running a ticketing app for small venues.",
+  "First, the monthly bills. Hosting, one hundred and twenty euros. Tools, thirty. An accountant and a legal entity, one hundred and fifty.",
+  "That makes three hundred euros.",
+  "Now the line most people leave out: their own time.",
+  "Two people, forty hours each, at twenty euros an hour. Another sixteen hundred.",
+  "So the real cost is nineteen hundred euros a month.",
+  "Then, what they earn. Six venues pay fifty euros each. Three hundred euros.",
+  "The bills are covered, and both people work for free."
+ ],
+ "levels": [
+  "Where does that put them? There are four levels.",
+  "A hobby. You pay the bills yourself.",
+  "Break-even. Income covers the bills.",
+  "Sustainable. It covers the bills, and everyone's time.",
+  "Thriving. There is money left to save, improve and grow.",
+  "Our two people are at break-even."
+ ],
+ "target": [
+  "What would it take to become sustainable?",
+  "At fifty euros a month, thirty-eight venues.",
+  "At one hundred and ninety, only ten."
+ ],
+ "grant": [
+  "And if a grant comes in? Say, eleven thousand four hundred euros.",
+  "Counting only the bills, it lasts thirty-eight months.",
+  "Counting people's time, it lasts six. That is the number to plan with."
+ ],
+ "close": [
+  "Now it's your turn. Write down your bills, your time, and what you earn.",
+  "How far are you from sustainable?"
+ ]
+}

@@ -23,19 +23,37 @@ Corrections, better sources, missing topics and translations are all welcome.
 
 We review every change, and accepted ones reach the site the next time we publish it. You can also bring your idea to one of our [calls](https://meet.45b.io/calendar/design).
 
+## Run it yourself
+
+```
+git clone https://github.com/45B-Cardano/design-centre-kb.git
+cd design-centre-kb
+npx docsify-cli serve .
+```
+
+Then open <http://localhost:3000>. There is nothing to build: edit a page and reload. The images, videos and audio come with the clone.
+
+To host it on your own site, upload the folder to any web server. Pages, videos and fonts are served from your copy. Docsify itself loads from a public CDN, and the media kit's pages from design.45b.io. Python's `http.server` works too, but jumping to a chapter in a video may not.
+
 ## How it is organised
 
-- `pages/<page>.md`: one file per page. `pages/README.md` is the home page and `pages/_sidebar.md` the navigation.
-- `pages/img/`: images, linked relatively.
+- `pages/<page>.md`: one file per page. `pages/README.md` is the home page and `pages/_sidebar.md` the navigation. `pages/img/` holds the images.
+- `explainers/`: the videos and audio the articles play.
+- `videos/`: the [code and scripts that make them](videos/README.md).
+- `index.html` and `assets/`: the page shell, the renderer (quizzes, diagrams, video chapters), styles and fonts.
 - Quizzes and diagrams are fenced JSON blocks, ` ```quiz ` and ` ```diagram `. Callouts are Docsify's `?>` and `!>`, not GitHub's `> [!WARNING]`.
 - English only for now. A translation would be a folder per language (`pages/pt/`, …) with the same file names.
 
+Reading the pages directly on GitHub works for the text, but videos, quizzes and diagrams only appear when the site is running.
+
 ## What is not here
 
-This repository holds the text and its images. The site around it (page shell, renderer, call recordings, video and audio files) and our work with supported projects are run by 45B separately. Links starting with `/`, such as `/calls` or `/explainers/…`, belong to design.45b.io and do not work on GitHub.
+The rest of design.45b.io (call recordings, sign-in, our work with supported projects) is run by 45B separately. Links to those parts open the live site.
+
+`assets/` (except `local.js`), `explainers/` and most of `videos/` are copied here from the site's own code. Pull requests on them are welcome: we apply accepted changes on our side, and they come back here with the next copy.
 
 ## Licence
 
 [Apache License 2.0](LICENSE), for the text, images and everything else in this repository. You may use, change and share it, commercially too, as long as you include the licence and the `NOTICE` file and say what you changed. Contributions come in under the same licence.
 
-It does not cover 45B's name and logos, or the outside sources the articles quote and link to.
+It does not cover 45B's name and logos, the outside sources the articles quote and link to, or the fonts in `assets/fonts/`, which are under the SIL Open Font License (texts beside them).

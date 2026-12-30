@@ -1,0 +1,161 @@
+{
+ "total": 90.98,
+ "scenes": [
+  {
+   "key": "title",
+   "start": 0.0,
+   "lines": [
+    {
+     "t": 1.5,
+     "d": 0.987,
+     "text": "The pencil test."
+    },
+    {
+     "t": 3.487,
+     "d": 4.774,
+     "text": "Will your product still be here in a year? To find out, you need a pencil, and an honest hour."
+    }
+   ]
+  },
+  {
+   "key": "sheet",
+   "start": 9.31,
+   "lines": [
+    {
+     "t": 9.711,
+     "d": 2.872,
+     "text": "Take two people running a ticketing app for small venues."
+    },
+    {
+     "t": 13.033,
+     "d": 8.111,
+     "text": "First, the monthly bills. Hosting, one hundred and twenty euros. Tools, thirty. An accountant and a legal entity, one hundred and fifty."
+    },
+    {
+     "t": 21.594,
+     "d": 1.475,
+     "text": "That makes three hundred euros."
+    },
+    {
+     "t": 23.519,
+     "d": 2.506,
+     "text": "Now the line most people leave out: their own time."
+    },
+    {
+     "t": 26.475,
+     "d": 4.725,
+     "text": "Two people, forty hours each, at twenty euros an hour. Another sixteen hundred."
+    },
+    {
+     "t": 31.65,
+     "d": 2.784,
+     "text": "So the real cost is nineteen hundred euros a month."
+    },
+    {
+     "t": 34.884,
+     "d": 4.337,
+     "text": "Then, what they earn. Six venues pay fifty euros each. Three hundred euros."
+    },
+    {
+     "t": 39.671,
+     "d": 2.58,
+     "text": "The bills are covered, and both people work for free."
+    }
+   ]
+  },
+  {
+   "key": "levels",
+   "start": 43.3,
+   "lines": [
+    {
+     "t": 43.701,
+     "d": 2.017,
+     "text": "Where does that put them? There are four levels."
+    },
+    {
+     "t": 46.168,
+     "d": 1.845,
+     "text": "A hobby. You pay the bills yourself."
+    },
+    {
+     "t": 48.463,
+     "d": 2.035,
+     "text": "Break-even. Income covers the bills."
+    },
+    {
+     "t": 50.948,
+     "d": 2.789,
+     "text": "Sustainable. It covers the bills, and everyone's time."
+    },
+    {
+     "t": 54.187,
+     "d": 2.721,
+     "text": "Thriving. There is money left to save, improve and grow."
+    },
+    {
+     "t": 57.358,
+     "d": 1.678,
+     "text": "Our two people are at break-even."
+    }
+   ]
+  },
+  {
+   "key": "target",
+   "start": 60.09,
+   "lines": [
+    {
+     "t": 60.486,
+     "d": 1.846,
+     "text": "What would it take to become sustainable?"
+    },
+    {
+     "t": 62.782,
+     "d": 2.271,
+     "text": "At fifty euros a month, thirty-eight venues."
+    },
+    {
+     "t": 65.503,
+     "d": 1.772,
+     "text": "At one hundred and ninety, only ten."
+    }
+   ]
+  },
+  {
+   "key": "grant",
+   "start": 68.32,
+   "lines": [
+    {
+     "t": 68.725,
+     "d": 3.647,
+     "text": "And if a grant comes in? Say, eleven thousand four hundred euros."
+    },
+    {
+     "t": 72.822,
+     "d": 2.572,
+     "text": "Counting only the bills, it lasts thirty-eight months."
+    },
+    {
+     "t": 75.844,
+     "d": 3.855,
+     "text": "Counting people's time, it lasts six. That is the number to plan with."
+    }
+   ]
+  },
+  {
+   "key": "close",
+   "start": 80.75,
+   "lines": [
+    {
+     "t": 81.149,
+     "d": 3.14,
+     "text": "Now it's your turn. Write down your bills, your time, and what you earn."
+    },
+    {
+     "t": 84.739,
+     "d": 1.596,
+     "text": "How far are you from sustainable?"
+    }
+   ]
+  }
+ ]
+}

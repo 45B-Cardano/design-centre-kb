@@ -1,0 +1,73 @@
+{
+ "total": 44.91,
+ "scenes": [
+  {
+   "key": "title",
+   "start": 0.0,
+   "lines": [
+    {
+     "t": 1.5,
+     "d": 0.968,
+     "text": "Follow one fee."
+    },
+    {
+     "t": 3.468,
+     "d": 4.232,
+     "text": "Someone uses an app to swap one hundred ADA for a token. Who earns?"
+    }
+   ]
+  },
+  {
+   "key": "rows",
+   "start": 8.75,
+   "lines": [
+    {
+     "t": 9.15,
+     "d": 6.872,
+     "text": "The network does. The transaction fee goes into a shared pot, for stake pools, the people who delegate to them, and the treasury."
+    },
+    {
+     "t": 16.472,
+     "d": 2.105,
+     "text": "The app earns only if it adds its own fee."
+    },
+    {
+     "t": 19.027,
+     "d": 2.86,
+     "text": "The wallet, only if it adds one too, or the app shares."
+    },
+    {
+     "t": 22.337,
+     "d": 3.665,
+     "text": "The service that supplied the data, only if someone pays for a plan."
+    },
+    {
+     "t": 26.452,
+     "d": 3.25,
+     "text": "And whoever taught this person what a wallet is? Almost never."
+    }
+   ]
+  },
+  {
+   "key": "close",
+   "start": 30.75,
+   "lines": [
+    {
+     "t": 31.152,
+     "d": 3.535,
+     "text": "The first one is automatic. Every other one is a design decision."
+    },
+    {
+     "t": 35.137,
+     "d": 2.098,
+     "text": "When nobody makes it, the answer is zero."
+    },
+    {
+     "t": 37.685,
+     "d": 2.571,
+     "text": "So, in your product, who decides where the money goes?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "total": 138.3,
+ "scenes": [
+  {
+   "key": "intro",
+   "start": 0.0,
+   "lines": [
+    {
+     "t": 1.5,
+     "d": 1.057,
+     "text": "Products that last."
+    },
+    {
+     "t": 3.557,
+     "d": 2.513,
+     "text": "How does a product keep going once the grant is spent?"
+    },
+    {
+     "t": 6.52,
+     "d": 5.795,
+     "text": "This article brings together what several people told us on our Design Centre calls, and wider research."
+    },
+    {
+     "t": 12.765,
+     "d": 1.97,
+     "text": "Here is a quick tour of its nine sections."
+    }
+   ]
+  },
+  {
+   "key": "s1",
+   "start": 15.79,
+   "lines": [
+    {
+     "t": 16.185,
+     "d": 0.509,
+     "text": "One."
+    },
+    {
+     "t": 17.294,
+     "d": 1.382,
+     "text": "Good products still close."
+    },
+    {
+     "t": 19.126,
+     "d": 7.582,
+     "text": "In twenty twenty-six, well-known Cardano products closed or had to change course, and none of them gave a lack of users as the reason."
+    },
+    {
+     "t": 27.158,
+     "d": 3.222,
+     "text": "People can depend on a product without that turning into income."
+    }
+   ]
+  },
+  {
+   "key": "s2",
+   "start": 31.43,
+   "lines": [
+    {
+     "t": 31.83,
+     "d": 0.565,
+     "text": "Two."
+    },
+    {
+     "t": 32.995,
+     "d": 1.621,
+     "text": "What does sustainable mean for you?"
+    },
+    {
+     "t": 35.066,
+     "d": 2.367,
+     "text": "Hobby, break-even, sustainable, or thriving."
+    },
+    {
+     "t": 37.883,
+     "d": 4.238,
+     "text": "A simple pencil test tells you where you are, as long as you count your own time."
+    }
+   ]
+  },
+  {
+   "key": "s3",
+   "start": 43.17,
+   "lines": [
+    {
+     "t": 43.571,
+     "d": 0.585,
+     "text": "Three."
+    },
+    {
+     "t": 44.756,
+     "d": 1.173,
+     "text": "Who pays, and for what?"
+    },
+    {
+     "t": 46.379,
+     "d": 5.499,
+     "text": "Utility flows one way, from the infrastructure to the people at the end. Value has to flow back."
+    },
+    {
+     "t": 52.328,
+     "d": 3.865,
+     "text": "The article compares seven models: where each one fits, and where it breaks."
+    }
+   ]
+  },
+  {
+   "key": "s4",
+   "start": 57.24,
+   "lines": [
+    {
+     "t": 57.643,
+     "d": 0.544,
+     "text": "Four."
+    },
+    {
+     "t": 58.787,
+     "d": 1.094,
+     "text": "Four ways to get there."
+    },
+    {
+     "t": 60.331,
+     "d": 4.845,
+     "text": "Find revenue before you build. Build what earns soonest. Share the fee. Or learn it together."
+    },
+    {
+     "t": 65.626,
+     "d": 2.465,
+     "text": "Each one comes from someone who joined our calls."
+    }
+   ]
+  },
+  {
+   "key": "s5",
+   "start": 69.14,
+   "lines": [
+    {
+     "t": 69.541,
+     "d": 0.583,
+     "text": "Five."
+    },
+    {
+     "t": 70.724,
+     "d": 0.968,
+     "text": "Follow one fee."
+    },
+    {
+     "t": 72.142,
+     "d": 6.538,
+     "text": "When someone swaps one hundred ADA, the network earns. Everyone else earns only if somebody designed it that way."
+    }
+   ]
+  },
+  {
+   "key": "s6",
+   "start": 79.73,
+   "lines": [
+    {
+     "t": 80.13,
+     "d": 0.554,
+     "text": "Six."
+    },
+    {
+     "t": 81.284,
+     "d": 0.975,
+     "text": "Design the ask."
+    },
+    {
+     "t": 82.709,
+     "d": 1.674,
+     "text": "Asking for money is an interface."
+    },
+    {
+     "t": 84.833,
+     "d": 5.25,
+     "text": "Put it where people can see it, right after the value. Suggest an amount, and say what it pays for."
+    }
+   ]
+  },
+  {
+   "key": "s7",
+   "start": 91.13,
+   "lines": [
+    {
+     "t": 91.533,
+     "d": 0.634,
+     "text": "Seven."
+    },
+    {
+     "t": 92.767,
+     "d": 1.283,
+     "text": "Test it before you build it."
+    },
+    {
+     "t": 94.5,
+     "d": 2.403,
+     "text": "A business model is a guess until someone pays."
+    },
+    {
+     "t": 97.353,
+     "d": 3.217,
+     "text": "Show a price, open a fake door, or sell it before it's finished."
+    }
+   ]
+  },
+  {
+   "key": "s8",
+   "start": 101.62,
+   "lines": [
+    {
+     "t": 102.02,
+     "d": 0.507,
+     "text": "Eight."
+    },
+    {
+     "t": 103.127,
+     "d": 1.619,
+     "text": "Lasting is not only about money."
+    },
+    {
+     "t": 105.196,
+     "d": 5.158,
+     "text": "Lower the bills, share what is costly, keep your suppliers easy to change, and plan a good ending."
+    }
+   ]
+  },
+  {
+   "key": "s9",
+   "start": 111.4,
+   "lines": [
+    {
+     "t": 111.804,
+     "d": 0.566,
+     "text": "Nine."
+    },
+    {
+     "t": 112.97,
+     "d": 1.098,
+     "text": "Your one-page plan."
+    },
+    {
+     "t": 114.518,
+     "d": 5.813,
+     "text": "Copy it, and fill it in with your team. If you don't know something, leave it blank. The blanks are your next steps."
+    }
+   ]
+  },
+  {
+   "key": "outro",
+   "start": 121.38,
+   "lines": [
+    {
+     "t": 121.781,
+     "d": 3.026,
+     "text": "Start with the section that matches the problem in front of you."
+    },
+    {
+     "t": 125.257,
+     "d": 8.389,
+     "text": "And while you're here, sign up to give feedback on real Cardano projects. It takes a few minutes each time, and no design experience is needed."
+    }
+   ]
+  }
+ ]
+}

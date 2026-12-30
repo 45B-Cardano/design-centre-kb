@@ -1,0 +1,101 @@
+/* 45b-core 0.3.0 - the 45B design tokens, declared once.
+ *
+ * The authority is notes/45b-design/45b-design.md (HQ); this file is its one
+ * machine-readable copy. Every property loads it - learn by @import at the top
+ * of app.css and kb.css - and adds only its own per-property tokens after it.
+ *
+ * Two spellings of the same six colours, because two exist in the wild:
+ *   --45b-*    the canonical names (45b.io, the knowledgebase)
+ *   --bg ...   the short names gov.45b.io and learn's PHP pages were built on,
+ *              as aliases of the canonical ones - never a second hex.
+ * Plus the nine-step ramps (design note, 2026-11-17), and from 0.2.0 what
+ * 45b.io declares beside them (45b-website/src/css/custom.css): the second
+ * ground, the heading colour, Cardano blue, the radii, the reading width and
+ * the three type faces (fonts.css loads them).
+ *
+ * Properties carry a vendored copy of this file: edit it in 45b-core/, bump
+ * the version, then run 45b-core/bin/vendor.sh.
+ */
+:root {
+  /* The six. */
+  --45b-bg: #121314;
+  --45b-surface: #2a2a2a;
+  --45b-accent: #4455BB;
+  --45b-alt-accent: #aaddaa;
+  --45b-alert: #ec6476;
+  --45b-text: #dddddd;
+  /* The RGB twin, for opacity modifiers. */
+  --45b-text-rgb: 221 221 221;
+  /* Derived, not a seventh colour: the accent mixed toward white until it
+     clears AA on the ground - link hover. */
+  --45b-accent-bright: color-mix(in srgb, var(--45b-accent) 55%, white);
+  /* Pill buttons. */
+  --45b-radius-btn: 30px;
+
+  /* From 45b.io (0.2.0). Second ground: header and footer bars, admin
+     panels. Headings are a step lighter than body text. Cardano blue is a
+     highlight only (a corner glow), never text, never a button. */
+  --45b-bg-2: #1b1c20;
+  --45b-head: #f2f2ee;
+  --45b-ada: #0033ad;
+  --45b-radius-sm: 8px;      /* thumbnails, video, inner chips */
+  --45b-radius-card: 14px;   /* cards, tiles, tooltips */
+  --45b-radius-panel: 20px;  /* large panels */
+  --45b-radius-pill: 999px;  /* pills, fully round */
+  --45b-reading-width: 46rem;
+
+  /* The three web faces by size (design note, 2026-12-15): Audiowide for
+     page titles and display headings (h1, hero, card titles), Saira
+     SemiBold 600 for h2 and smaller, Chivo for body. Handel Gothic is for
+     local work only and never a web fallback. */
+  --45b-font-display: "Audiowide", "Saira", system-ui, sans-serif;
+  --45b-font-heading: "Saira", Chivo, system-ui, sans-serif;
+  --45b-font-body: Chivo, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Ramps: 100 lightest .. 900 darkest; the token sits at its natural step. */
+  --45b-indigo-100: #e9ebf7;
+  --45b-indigo-200: #cbcfec;
+  --45b-indigo-300: #a5adde;
+  --45b-indigo-400: #7885ce;
+  --45b-indigo-500: #4455bb;
+  --45b-indigo-600: #39479d;
+  --45b-indigo-700: #2c3678;
+  --45b-indigo-800: #1e2552;
+  --45b-indigo-900: #121631;
+  --45b-green-100: #e9f6e9;
+  --45b-green-200: #ccebcc;
+  --45b-green-300: #aaddaa;
+  --45b-green-400: #7ccb7c;
+  --45b-green-500: #50b950;
+  --45b-green-600: #3d993d;
+  --45b-green-700: #2f752f;
+  --45b-green-800: #205020;
+  --45b-green-900: #132f13;
+  --45b-coral-100: #fce4e7;
+  --45b-coral-200: #f7bfc7;
+  --45b-coral-300: #f2929f;
+  --45b-coral-400: #ec6476;
+  --45b-coral-500: #e4253e;
+  --45b-coral-600: #bf172e;
+  --45b-coral-700: #911223;
+  --45b-coral-800: #640c18;
+  --45b-coral-900: #3b070e;
+  --45b-grey-950: #121314;
+  --45b-grey-900: #1b1c20;
+  --45b-grey-850: #2a2a2a;
+  --45b-grey-800: #3a3b3f;
+  --45b-grey-500: #8a8d91;
+  --45b-grey-200: #dddddd;
+  --45b-grey-100: #f2f2ee;
+
+  /* The short names. */
+  --bg: var(--45b-bg);
+  --surface: var(--45b-surface);
+  --accent: var(--45b-accent);
+  --alt-accent: var(--45b-alt-accent);
+  --alert: var(--45b-alert);
+  --alt-text: var(--45b-text);
+  --alt-text-rgb: var(--45b-text-rgb);
+  --accent-bright: color-mix(in srgb, var(--accent) 55%, white);
+  --radius-btn: var(--45b-radius-btn);
+}

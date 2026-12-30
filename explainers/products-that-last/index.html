@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products that last: a quick tour</title>
+<style>
+@font-face { font-family: "Audiowide"; src: url(../../assets/fonts/Audiowide-Regular.ttf) format("truetype"); }
+@font-face { font-family: "Chivo"; src: url(../../assets/fonts/Chivo-VariableFont_wght.ttf) format("truetype"); font-weight: 100 900; }
+:root { --ground:#121314; --card:#2a2a2a; --indigo:#4455BB; --green:#aaddaa; --coral:#ec6476; --body:#dddddd; --head:#f2f2ee; }
+html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+body.playing.idle { cursor:none; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; background:var(--ground);
+  transform-origin:center; font-family:"Chivo", sans-serif; color:var(--body); overflow:hidden; }
+.scene { position:absolute; inset:0; opacity:0; }
+.a { will-change:opacity, transform; opacity:0; }
+h1, .h { font-family:"Audiowide", sans-serif; color:var(--head); font-weight:400; margin:0; }
+
+/* title */
+.kicker { position:absolute; left:120px; top:120px; font-size:44px; color:var(--indigo); font-family:"Audiowide"; letter-spacing:2px; }
+.bigtitle { position:absolute; left:120px; top:250px; width:1680px; font-size:150px; line-height:1.08; }
+.qrow { position:absolute; left:120px; top:640px; display:flex; gap:36px; }
+.q { background:var(--card); border-radius:28px; padding:30px 40px; font-size:46px; font-weight:700; color:var(--head);
+  border-top:8px solid var(--indigo); }
+.screen { position:absolute; right:160px; top:220px; width:300px; height:520px; border:10px solid var(--body); border-radius:44px; }
+.screen i { position:absolute; left:40px; right:40px; height:26px; border-radius:13px; background:#444; }
+.grid9 { position:absolute; left:120px; right:120px; top:300px; display:grid; grid-template-columns:repeat(3, 1fr); gap:30px; }
+.cell { background:var(--card); border-radius:26px; padding:26px 30px; display:flex; align-items:center; gap:24px; font-size:40px; font-weight:700; color:var(--head); }
+.cell b { flex:none; width:70px; height:70px; border-radius:50%; background:var(--indigo); color:#fff; display:grid; place-items:center; font-family:"Audiowide"; font-size:40px; font-weight:400; }
+
+/* sections */
+.num { position:absolute; left:120px; top:120px; width:190px; height:190px; border-radius:50%; background:var(--indigo);
+  display:grid; place-items:center; font-family:"Audiowide"; font-size:120px; color:#fff; }
+.stitle { position:absolute; left:350px; top:110px; width:1450px; font-size:110px; line-height:1.08; }
+.stitle.long { font-size:86px; }
+.sub { position:absolute; left:350px; top:var(--subtop, 260px); font-size:52px; color:var(--green); font-weight:700; }
+.chips { position:absolute; left:120px; right:120px; top:470px; display:flex; flex-wrap:wrap; gap:24px 30px; }
+.chip { background:var(--card); border-radius:999px; padding:20px 46px; font-size:52px; font-weight:700; color:var(--head);
+  border:4px solid var(--indigo); }
+.chip.warn { border-color:var(--coral); }
+.chip.good { border-color:var(--green); }
+
+/* progress */
+#dots { position:absolute; right:120px; top:60px; display:flex; gap:16px; }
+#dots span { width:22px; height:22px; border-radius:50%; background:#333; transition:background .4s; }
+#dots span.on { background:var(--indigo); }
+#dots span.done { background:#556; }
+
+/* caption band */
+#cap { position:absolute; left:0; right:0; top:900px; height:150px; background:#0b0b0c; border-top:4px solid var(--indigo);
+  display:flex; align-items:center; justify-content:center; font-size:70px; font-weight:700; color:var(--head); }
+#capt { transition:opacity .25s; }
+
+/* closing */
+.three { position:absolute; left:120px; right:120px; top:330px; display:flex; flex-direction:column; gap:26px; }
+.row { background:var(--card); border-radius:26px; padding:24px 34px; font-size:50px; font-weight:700; color:var(--head); display:flex; gap:26px; align-items:center; }
+.row b { flex:none; width:64px; height:64px; border-radius:50%; background:var(--green); color:var(--ground); display:grid; place-items:center; font-family:"Audiowide"; font-size:36px; font-weight:400; }
+.where { position:absolute; left:120px; right:120px; top:330px; text-align:center; }
+.where .pill { display:inline-block; margin-top:40px; background:var(--indigo); color:#fff; border-radius:999px; padding:30px 70px; font-size:60px; font-weight:700; }
+.where .url { margin-top:40px; font-size:52px; color:var(--green); font-weight:700; }
+
+.sec { position:absolute; left:120px; right:120px; top:110px; height:760px; }
+.sec .top { display:flex; gap:40px; align-items:flex-start; }
+.sec .num { position:static; flex:none; } .sec .stitle { position:static; width:auto; font-size:100px; }
+.sec .sub { position:static; margin-top:14px; }
+.sec .chips { position:static; margin-top:44px; }
+
+
+/* player chrome (knowledgebase embed, 2026-12-21): sized in real pixels of the frame, not the 1920 stage */
+#big { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:84px; height:84px; border-radius:50%; border:0;
+  background:var(--indigo); color:#fff; display:grid; place-items:center; cursor:pointer; z-index:10; box-shadow:0 6px 30px rgba(0,0,0,.5); }
+#big svg { width:34px; height:34px; margin-left:5px; }
+body.started #big { display:none; }
+#ctl { position:fixed; left:0; right:0; bottom:0; z-index:9; display:flex; align-items:center; gap:10px; padding:22px 12px 8px;
+  background:linear-gradient(transparent, rgba(0,0,0,.75)); font:600 13px/1 "Chivo", system-ui, sans-serif; color:#eee;
+  transition:opacity .3s; }
+body.playing.idle #ctl { opacity:0; }
+#ctl button { flex:none; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:#fff; cursor:pointer; display:grid; place-items:center; padding:0; }
+#ctl button:hover, #ctl button:focus-visible { background:rgba(255,255,255,.15); outline:none; }
+#ctl svg { width:20px; height:20px; }
+#bar { flex:1; height:24px; display:flex; align-items:center; cursor:pointer; touch-action:none; }
+#track { position:relative; flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,.25); }
+#fill { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:3px; background:var(--indigo); }
+#knob { position:absolute; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:#fff; left:0; }
+#ticks i { position:absolute; top:-1px; bottom:-1px; width:2px; background:rgba(0,0,0,.55); }
+#tm { flex:none; font-variant-numeric:tabular-nums; min-width:76px; text-align:right; }
+@media (max-width:420px) { #tm { min-width:0; font-size:11px; } #ctl { gap:4px; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div>
+  <div id="scenes"></div>
+  <div id="cap"><span id="capt"></span></div>
+</div>
+<button id="big" aria-label="Play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<div id="ctl">
+  <button id="pp" aria-label="Play"></button>
+  <div id="bar" role="slider" aria-label="Seek" tabindex="0"><div id="track"><div id="ticks"></div><div id="fill"></div><div id="knob"></div></div></div>
+  <span id="tm">0:00</span>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<audio id="au" preload="auto" src="products-that-last.m4a"></audio>
+<script>
+const CUES = {"total": 138.3, "scenes": [{"key": "intro", "start": 0.0, "lines": [{"t": 1.5, "d": 1.057, "text": "Products that last."}, {"t": 3.557, "d": 2.513, "text": "How does a product keep going once the grant is spent?"}, {"t": 6.52, "d": 5.795, "text": "This article brings together what several people told us on our Design Centre calls, and wider research."}, {"t": 12.765, "d": 1.97, "text": "Here is a quick tour of its nine sections."}]}, {"key": "s1", "start": 15.79, "lines": [{"t": 16.185, "d": 0.509, "text": "One."}, {"t": 17.294, "d": 1.382, "text": "Good products still close."}, {"t": 19.126, "d": 7.582, "text": "In twenty twenty-six, well-known Cardano products closed or had to change course, and none of them gave a lack of users as the reason."}, {"t": 27.158, "d": 3.222, "text": "People can depend on a product without that turning into income."}]}, {"key": "s2", "start": 31.43, "lines": [{"t": 31.83, "d": 0.565, "text": "Two."}, {"t": 32.995, "d": 1.621, "text": "What does sustainable mean for you?"}, {"t": 35.066, "d": 2.367, "text": "Hobby, break-even, sustainable, or thriving."}, {"t": 37.883, "d": 4.238, "text": "A simple pencil test tells you where you are, as long as you count your own time."}]}, {"key": "s3", "start": 43.17, "lines": [{"t": 43.571, "d": 0.585, "text": "Three."}, {"t": 44.756, "d": 1.173, "text": "Who pays, and for what?"}, {"t": 46.379, "d": 5.499, "text": "Utility flows one way, from the infrastructure to the people at the end. Value has to flow back."}, {"t": 52.328, "d": 3.865, "text": "The article compares seven models: where each one fits, and where it breaks."}]}, {"key": "s4", "start": 57.24, "lines": [{"t": 57.643, "d": 0.544, "text": "Four."}, {"t": 58.787, "d": 1.094, "text": "Four ways to get there."}, {"t": 60.331, "d": 4.845, "text": "Find revenue before you build. Build what earns soonest. Share the fee. Or learn it together."}, {"t": 65.626, "d": 2.465, "text": "Each one comes from someone who joined our calls."}]}, {"key": "s5", "start": 69.14, "lines": [{"t": 69.541, "d": 0.583, "text": "Five."}, {"t": 70.724, "d": 0.968, "text": "Follow one fee."}, {"t": 72.142, "d": 6.538, "text": "When someone swaps one hundred ADA, the network earns. Everyone else earns only if somebody designed it that way."}]}, {"key": "s6", "start": 79.73, "lines": [{"t": 80.13, "d": 0.554, "text": "Six."}, {"t": 81.284, "d": 0.975, "text": "Design the ask."}, {"t": 82.709, "d": 1.674, "text": "Asking for money is an interface."}, {"t": 84.833, "d": 5.25, "text": "Put it where people can see it, right after the value. Suggest an amount, and say what it pays for."}]}, {"key": "s7", "start": 91.13, "lines": [{"t": 91.533, "d": 0.634, "text": "Seven."}, {"t": 92.767, "d": 1.283, "text": "Test it before you build it."}, {"t": 94.5, "d": 2.403, "text": "A business model is a guess until someone pays."}, {"t": 97.353, "d": 3.217, "text": "Show a price, open a fake door, or sell it before it's finished."}]}, {"key": "s8", "start": 101.62, "lines": [{"t": 102.02, "d": 0.507, "text": "Eight."}, {"t": 103.127, "d": 1.619, "text": "Lasting is not only about money."}, {"t": 105.196, "d": 5.158, "text": "Lower the bills, share what is costly, keep your suppliers easy to change, and plan a good ending."}]}, {"key": "s9", "start": 111.4, "lines": [{"t": 111.804, "d": 0.566, "text": "Nine."}, {"t": 112.97, "d": 1.098, "text": "Your one-page plan."}, {"t": 114.518, "d": 5.813, "text": "Copy it, and fill it in with your team. If you don't know something, leave it blank. The blanks are your next steps."}]}, {"key": "outro", "start": 121.38, "lines": [{"t": 121.781, "d": 3.026, "text": "Start with the section that matches the problem in front of you."}, {"t": 125.257, "d": 8.389, "text": "And while you're here, sign up to give feedback on real Cardano projects. It takes a few minutes each time, and no design experience is needed."}]}]};
+const au = document.getElementById("au"), host = document.getElementById("scenes");
+const at = (sc, li, f) => sc.lines[li].t + f * sc.lines[li].d;
+const items = [];   // {el, t, kind}
+const caps = [];    // {t, text}
+// t: when it appears; e.outAt: when it goes; kind: up | scale | fade | grow (a bar, from the left)
+function el(parent, cls, html, t, kind) {
+  const e = document.createElement("div"); e.className = cls + (t != null ? " a" : ""); if (html != null) e.innerHTML = html;
+  parent.appendChild(e); if (t != null) items.push({ el: e, t, kind: kind || "up" }); return e;
+}
+const moves = [];   // {el, keys: [[t, x, y], ...]}: glides to each point in turn
+const POSTER = 15.04;
+const TITLES = ["Good products still close","What is sustainable?","Who pays, and for what?","Four ways to get there","Follow one fee","Design the ask","Test before you build","Not only about money","Your one-page plan"];
+// title, subheading, chips [text, line, fraction of the line, kind], captions per line
+const SEC = {
+  s1: ["Good products still close", "Used, and still without income", [["Closing",2,0.4,"warn"],["Changing course",2,0.5,"warn"],["Users: yes",3,0.0,"good"],["Income: no",3,0.6,"warn"]], ["Section 1","Good products still close","Not for lack of users","Use is not income"]],
+  s2: ["What does “sustainable” mean for you?", "Count your own time", [["Hobby",2,0.0],["Break-even",2,0.2],["Sustainable",2,0.45,"good"],["Thriving",2,0.75,"good"],["The pencil test",3,0.05]], ["Section 2","Sustainable, for you","Four levels","The pencil test"]],
+  s3: ["Who pays, and for what?", "Utility out, value back", [["Infrastructure",2,0.3],["Product",2,0.42],["Service",2,0.5],["Users",2,0.58],["7 models: fits, breaks",3,0.2,"good"]], ["Section 3","Who pays, and for what?","Value has to flow back","Seven models compared"]],
+  s4: ["Four ways to get there", "From people on our calls", [["Find revenue first",2,0.0],["Build what earns soonest",2,0.3],["Share the fee",2,0.58],["Learn it together",2,0.8]], ["Section 4","Four ways to get there","Pick your path","From our calls"]],
+  s5: ["Follow one fee", "100 ADA, five possible earners", [["The network: always",2,0.25,"good"],["Everyone else: by design",2,0.5]], ["Section 5","Follow one fee","Who earns?"]],
+  s6: ["Design the ask", "Asking is an interface", [["Easy to see",3,0.0],["Right after the value",3,0.25],["A suggested amount",3,0.5],["What it pays for",3,0.75]], ["Section 6","Design the ask","Money needs design too","How to ask well"]],
+  s7: ["Test it before you build it", "A guess, until someone pays", [["Show a price",3,0.0],["Open a fake door",3,0.3],["Sell it early",3,0.6]], ["Section 7","Test it before you build","A guess, until paid","Three cheap tests"]],
+  s8: ["Lasting is not only about money", "Habits that keep you going", [["Lower the bills",2,0.0],["Share what is costly",2,0.2],["Easy to switch suppliers",2,0.45],["Plan a good ending",2,0.75]], ["Section 8","Not only about money","Spend less, last longer"]],
+  s9: ["Your one-page plan", "Copy it, fill it in", [["With your team",2,0.15],["Leave blanks",2,0.45],["Blanks are next steps",2,0.7,"good"]], ["Section 9","Your one-page plan","One hour, one page"]],
+};
+const SCN = {
+  intro(sc, d) {
+    const L = sc.lines, out = [];
+    el(d, "kicker", "45B · CARDANO DESIGN CENTRE", 0.4);
+    out.push(el(d, "h bigtitle", "Products that last", L[0].t - 0.2, "scale"));
+    const q = el(d, "qrow"); [["After the grant?",1,0.3],["Our calls",2,0.35],["Wider research",2,0.75]].forEach(([x, l, f]) => out.push(el(q, "q", x, at(sc, l, f))));
+    out.forEach(e => e.outAt = L[3].t - 0.3);
+    const g = el(d, "grid9"); TITLES.forEach((n, i) => el(g, "cell", `<b>${i + 1}</b><span>${n}</span>`, L[3].t + 0.15 * i));
+    return ["", "After the grant?", "Calls and research", "Nine sections"];
+  },
+  outro(sc, d) {
+    const h = el(d, "h bigtitle", "Pick your section", sc.lines[0].t, "scale"); h.outAt = sc.lines[1].t - 0.2;
+    el(d, "where", '<div class="h" style="font-size:100px">Give feedback on<br>real projects</div><div class="pill">Sign up</div><div class="url">design.45b.io/interventions</div>', sc.lines[1].t + 0.2, "scale").style.top = "200px";
+    return ["Start where it hurts", "A few minutes each"];
+  }
+};
+for (const k in SEC) SCN[k] = (sc, d) => {
+  const [title, sub, chips, cap] = SEC[k], L = sc.lines, s = el(d, "sec"), top = el(s, "top");
+  el(top, "num", k.slice(1), L[0].t - 0.15, "scale");
+  const w = el(top, "ti"); el(w, "h stitle", title, L[1].t - 0.1); el(w, "sub", sub, L[1].t + L[1].d * 0.6);
+  const c = el(s, "chips"); chips.forEach(([x, l, f, kind]) => el(c, "chip " + (kind || ""), x, at(sc, l, f), "scale"));
+  return cap;
+};
+
+const scenes = CUES.scenes.map((sc, idx) => {
+  const d = el(host, "scene"); sc.el = d;
+  sc.end = idx + 1 < CUES.scenes.length ? CUES.scenes[idx + 1].start : CUES.total + 1;
+  caps.push({ t: sc.start, text: "" });
+  const c = SCN[sc.key](sc, d) || [];
+  c.forEach((x, i) => { if (x != null) caps.push({ t: i ? sc.lines[i].t : sc.start, text: x }); });
+  return sc;
+});
+const dots = document.getElementById("dots"), NDOTS = scenes.filter(s => /^s\d/.test(s.key)).length;
+for (let i = 0; i < NDOTS; i++) dots.appendChild(document.createElement("span"));
+const ease = p => p < 0 ? 0 : p > 1 ? 1 : 1 - Math.pow(1 - p, 3);
+const capt = document.getElementById("capt"); let lastCap = null;
+function draw(t) {
+  for (const sc of scenes) {
+    const vis = ease((t - sc.start) / 0.45) * (1 - ease((t - sc.end + 0.1) / 0.4));
+    sc.el.style.opacity = vis; sc.el.style.display = vis > 0 ? "" : "none";
+  }
+  for (const it of items) {
+    const p = ease((t - it.t) / 0.5);
+    let o = p;
+    if (it.el.outAt != null) o *= 1 - ease((t - it.el.outAt) / 0.4);
+    it.el.style.opacity = o;
+    it.el.style.transform = it.kind === "scale" ? `scale(${0.92 + 0.08 * p})` : it.kind === "fade" ? "" : it.kind === "grow" ? `scaleX(${p})` : `translateY(${(1 - p) * 26}px)`;
+  }
+  for (const m of moves) {
+    let [, x, y] = m.keys[0];
+    for (const [kt, kx, ky] of m.keys.slice(1)) { const p = ease((t - kt) / 0.7); x += (kx - x) * p; y += (ky - y) * p; }
+    m.el.style.left = x + "px"; m.el.style.top = y + "px";
+  }
+  let c = ""; for (const k of caps) if (t >= k.t) c = k.text;
+  if (c !== lastCap) { capt.textContent = c; lastCap = c; }
+  const cur = scenes.findIndex(s => t >= s.start && t < s.end);
+  [...dots.children].forEach((d, i) => { d.className = cur === i + 1 ? "on" : cur > i + 1 ? "done" : ""; });
+  dots.style.opacity = NDOTS > 1 && cur >= 1 && cur <= NDOTS ? 1 : 0;
+}
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById("stage").style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", fit); fit();
+// ---- player: looks like a video, is this page. Before the first play it shows the nine-section grid as its poster.
+const B = document.body, pp = document.getElementById("pp"), bar = document.getElementById("bar"),
+  fill = document.getElementById("fill"), knob = document.getElementById("knob"), tm = document.getElementById("tm"), fs = document.getElementById("fs");
+const ICON = { play: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>',
+               pause: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>' };
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const CHAPTERS = CUES.scenes.map(s => s.start);
+CHAPTERS.slice(1).forEach(c => { const i = document.createElement("i"); i.style.left = (100 * c / CUES.total) + "%"; document.getElementById("ticks").appendChild(i); });
+let lastPost = -1, idleT;
+function frame() {
+  const t = B.classList.contains("started") ? au.currentTime : POSTER;
+  draw(t);
+  const f = Math.min(1, au.currentTime / CUES.total) * 100;
+  fill.style.width = f + "%"; knob.style.left = f + "%";
+  tm.textContent = `${mmss(au.currentTime)} / ${mmss(CUES.total)}`;
+  // tell the page around us where we are, for its chapter buttons (same origin)
+  const q = Math.floor(au.currentTime * 4) + (au.paused ? 0 : 0.5);
+  if (q !== lastPost && parent !== window) { lastPost = q; parent.postMessage({ kbhv: 1, t: au.currentTime, playing: !au.paused }, location.origin); }
+  requestAnimationFrame(frame);
+}
+function play() { B.classList.add("started"); const p = au.play(); if (p && p.catch) p.catch(() => {}); }
+function pause() { au.pause(); }
+function toggle() { au.paused ? play() : pause(); }
+function seek(t, go) { B.classList.add("started"); au.currentTime = Math.max(0, Math.min(CUES.total - 0.05, t)); if (go) play(); wake(); }
+function setIcon() { const on = !au.paused; B.classList.toggle("playing", on); pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute("aria-label", on ? "Pause" : "Play"); }
+au.addEventListener("play", setIcon); au.addEventListener("pause", setIcon); au.addEventListener("ended", setIcon); setIcon();
+function wake() { B.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => B.classList.add("idle"), 2500); }
+addEventListener("pointermove", wake); addEventListener("pointerdown", wake);
+document.getElementById("big").onclick = play;
+document.getElementById("stage").onclick = toggle;
+pp.onclick = toggle;
+function fitFs() { fs.hidden = !document.fullscreenEnabled; }
+fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+fitFs();
+function posAt(e) { const r = document.getElementById("track").getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * CUES.total; }
+bar.addEventListener("pointerdown", e => { bar.setPointerCapture(e.pointerId); seek(posAt(e)); bar.onpointermove = ev => seek(posAt(ev)); });
+bar.addEventListener("pointerup", () => { bar.onpointermove = null; });
+addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowRight") seek(au.currentTime + 5);
+  else if (e.key === "ArrowLeft") seek(au.currentTime - 5);
+  else if (e.key === "Home") seek(0);
+  else if ((e.key === "f" || e.key === "F") && document.fullscreenEnabled) fs.onclick();
+});
+// the page around us calls these directly (same origin), inside the click, so iOS lets the audio start
+window.player = { seek, play, pause, toggle, chapters: CHAPTERS, get time() { return au.currentTime; }, get paused() { return au.paused; } };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

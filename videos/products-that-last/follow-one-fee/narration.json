@@ -1,0 +1,18 @@
+{
+ "title": [
+  "Follow one fee.",
+  "Someone uses an app to swap one hundred ADA for a token. Who earns?"
+ ],
+ "rows": [
+  "The network does. The transaction fee goes into a shared pot, for stake pools, the people who delegate to them, and the treasury.",
+  "The app earns only if it adds its own fee.",
+  "The wallet, only if it adds one too, or the app shares.",
+  "The service that supplied the data, only if someone pays for a plan.",
+  "And whoever taught this person what a wallet is? Almost never."
+ ],
+ "close": [
+  "The first one is automatic. Every other one is a design decision.",
+  "When nobody makes it, the answer is zero.",
+  "So, in your product, who decides where the money goes?"
+ ]
+}

@@ -1,0 +1,149 @@
+/* design.45b.io/pages - this property's additions to the core's kb.css
+   (vendored from 45b-core; this file is design-45b's own, loaded after it).
+
+   - The faces are the core's (kb.css, 0.3.0): Audiowide for the page title
+     (h1) only, Saira 600 from h2 down, Chivo body.
+   - No experimental-notice banner on this site, so its offset is zero.
+   - The brand is the logo inline + "Design Centre", as on the PHP pages, and
+     the Apply pill is the core's shining pill in green rather than learn's
+     amber (2026-12-17). */
+
+:root {
+  --kbbanner-h: 0px;
+}
+
+/* The bar is the PHP pages' header (45b-core's .site-head, with design's
+   gutter: app.css), restated in px because this page cannot load 45b-ui.css
+   (its components would restyle Docsify). Same order, faces, colours and
+   Apply pill as templates/layout_head.php - keep them in step (2026-12-15). */
+.kbbar {
+  background: var(--45b-bg-2); border-bottom: 1px solid var(--45b-grey-800);
+  gap: 8px 20px; padding: 10px 16px;
+  font-family: var(--45b-font-body);
+}
+@media (min-width: 48rem) { .kbbar { padding-inline: 28px; } }
+.kbbrand {
+  display: inline-flex; align-items: baseline; gap: .35em;
+  font-size: 20px; line-height: 1.2; color: var(--45b-head);
+}
+.kbbrand span { font-size: 20px; color: var(--45b-head); }
+.kblogo { height: .84em; width: auto; }
+
+.kbnav { gap: 6px 16px; }
+/* Links and the Apply pill come from the core's kb.css (0.3.8): design's
+   sizes, the shining pill first. Here the pill is design's green. */
+.kbnav > a.kbapply { --kb-cta-bg: var(--45b-green-300); }
+/* Help testing apps, before Apply: learn's Apply yellow (2026-12-17). */
+.kbnav > a.kbapply.kbapply-amber { --kb-cta-bg: var(--45b-apply); }
+/* The account corner (45b-header.css) in px, as on the PHP pages: Docsify's
+   theme sets its own root size. */
+.kbbar .site-acct-as { font-size: 15.2px; }
+.kbbar .site-avatar { font-size: 18.4px; }
+
+.markdown-section a { color: var(--45b-green-300); }
+.markdown-section a:hover { color: var(--45b-green-200); }
+
+/* The right-hand navigator (2026-12-16). The left sidebar lists pages only
+   (subMaxLevel 0 in index.html); this one moves you up and down the page you
+   are on, as a subtle tree: docsify-plugin-toc wraps each heading in
+   div.lv2 / div.lv3, and an h3 sits indented under its h2, smaller and
+   dimmer. It is position: fixed (kb.css), so it stays put while you scroll.
+   index.html links this file with ?v=: it is cached for a week. */
+.page_toc .lv2:not(:first-of-type) { margin-top: .35em; }
+.page_toc .lv3 { padding-left: .9rem; font-size: .92em; }
+.page_toc .lv3 a { color: rgb(var(--45b-text-rgb) / .48); }
+.page_toc .lv3 a:hover, .page_toc .lv3.active a, .page_toc .active a { color: var(--45b-accent); }
+
+/* With the headings gone from the left, the navigator is shown from 1180px
+   (the core hides it below 1400px), reserving its column as kb.css does. */
+@media (min-width: 1180px) and (max-width: 1400px) {
+  .page_toc { display: block; }
+  main { padding-right: 15rem; }
+}
+
+
+/* Resources, "Media kit" (2026-12-17): the PDF's pages inline, in a box
+   that scrolls, with the yellow "Open full screen" pill above it on the
+   right (it opens the PDF). Pages are images, not an embedded PDF: iOS
+   shows an embedded PDF's first page only, without scrolling. */
+.markdown-section .pdfview { margin: 1.25rem 0 1.5rem; }
+.markdown-section .pdfview-bar { display: flex; justify-content: flex-end; margin: 0 0 .6rem; }
+.markdown-section a.pdfview-open {
+  display: inline-block; padding: .45rem 1.2rem; border-radius: var(--45b-radius-btn, 30px);
+  background: var(--45b-apply); color: #121314; font-weight: 600; text-decoration: none;
+}
+.markdown-section a.pdfview-open:hover { background: #ffd885; color: #121314; }
+.markdown-section .pdfview-pages {
+  max-height: min(75vh, 42rem); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: .6rem; border-radius: 14px; background: var(--45b-bg-2);
+  border: 1px solid var(--45b-grey-800);
+}
+.markdown-section .pdfview-pages img {
+  display: block; width: 100%; height: auto; margin: 0 0 .6rem; border-radius: 6px;
+}
+.markdown-section .pdfview-pages img:last-child { margin-bottom: 0; }
+
+/* Inline illustrations in the markdown (Basic concepts, 2026-12-17): an SVG
+   in a div.kbart, drawn in the six colours, scaled to the column. */
+.markdown-section .kbart { margin: 1.25rem 0; padding: 1rem; border-radius: 14px; background: var(--45b-bg-2); }
+.markdown-section .kbart svg { display: block; width: 100%; height: auto; max-height: 15rem; font-family: var(--45b-font-body); }
+
+/* A diagram of equivalence, not of steps (Basic concepts, 2026-12-17): a
+   ```diagram wrapped in div.kbeq loses its arrowheads (CSS beats the
+   marker-end attribute kb.js sets) and its edge labels read as large "=". */
+.markdown-section .kbeq .kbedge { marker-end: none; }
+.markdown-section .kbeq .kbedge-label { font-size: 22px; font-weight: 700; fill: var(--45b-green-300); }
+
+/* An HTML "video" (kb-hvideo.js, 2026-12-21): an explainer's own animated
+   page in a 16:9 iframe, with its chapters as buttons below it. Beyond UCD
+   first; source in videos/beyond-ucd/. */
+.markdown-section .hvideo { margin: 1.25rem 0 2rem; }
+.markdown-section .hvideo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 12px; background: #121314; }
+.markdown-section .hvideo-chapters { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .5rem; }
+.markdown-section .hvideo-chapters li { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .4rem .8rem .4rem .4rem; border-radius: 999px; border: 2px solid transparent; background: var(--45b-surface); cursor: pointer; font-size: .95rem; line-height: 1.25; }
+.markdown-section .hvideo-chapters li::before { content: none; display: none; }
+.markdown-section .hvideo-chapters li:hover, .markdown-section .hvideo-chapters li:focus-visible { border-color: rgba(255,255,255,.25); outline: none; }
+.markdown-section .hvideo-chapters li.is-now { border-color: var(--45b-alt-accent); }
+.markdown-section .hvideo-chapters .n { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--45b-indigo-400, #4455BB); color: #fff; font-family: var(--45b-font-heading, "Audiowide"), sans-serif; font-size: .95rem; }
+.markdown-section .hvideo-jump { display: block; width: min(100%, 24rem); margin: .6rem auto 0; padding: .55rem 1.2rem; border-radius: 999px; border: 2px solid var(--45b-alt-accent); background: var(--45b-surface); color: var(--45b-text); font: 600 .95rem/1.25 var(--45b-font-body, "Chivo"), sans-serif; cursor: pointer; }
+.markdown-section .hvideo-jump[hidden] { display: none; }
+.markdown-section .hvideo-jump:hover, .markdown-section .hvideo-jump:focus-visible { background: var(--45b-indigo-500, #4455BB); color: #fff; outline: none; }
+.markdown-section .hvideo-jump::after { content: " \2193"; }
+
+/* Video + a filmstrip of its scenes (kb-video-scroll.js, 2026-12-18; the
+   filmstrip below the video since 2026-12-22, as Beyond UCD's chapters sit
+   under its video, so the video takes the page's full width). The strip
+   scrolls sideways and follows the video while it plays. */
+.markdown-section .vscroll { margin: 1.25rem 0 2rem; }
+.markdown-section .vscroll video { width: 100%; display: block; border-radius: 12px; background: #000; aspect-ratio: 16 / 9; }
+.markdown-section .vscroll-cards { list-style: none; margin: .75rem 0 0; padding: 0 0 .5rem; display: flex; gap: .6rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.markdown-section .vscroll-cards li { flex: 0 0 16rem; margin: 0; padding: .5rem; border-radius: 12px; border: 2px solid transparent; background: var(--45b-surface); cursor: pointer; scroll-snap-align: start; }
+.markdown-section .vscroll-cards li::before { content: none; display: none; }
+.markdown-section .vscroll-cards li:has(.pair) { flex-basis: 28rem; }
+.markdown-section .vscroll-cards li:hover, .markdown-section .vscroll-cards li:focus-visible { border-color: rgba(255,255,255,.25); outline: none; }
+.markdown-section .vscroll-cards li.is-now { border-color: var(--45b-alt-accent); }
+.markdown-section .vscroll-cards img { width: 100%; display: block; border-radius: 8px; margin: 0; }
+.markdown-section .vscroll-cards .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.markdown-section .vscroll-cards p { margin: .45rem 0 0; font-size: .95rem; line-height: 1.35; }
+.markdown-section .vscroll-cards .t { font-variant-numeric: tabular-nums; opacity: .7; margin-right: .4rem; }
+/* A still opened from the strip: a pop-up, not the whole window (2026-12-22).
+   The page stays visible behind a lighter veil; the still at most 960px (its
+   own size) and 64% of the window, so its words read at their size. */
+html.zoom-from-strip .zoom-view { background: rgb(18 19 20 / .6); }
+html.zoom-from-strip .zoom-view img { max-width: min(64vw, 960px); max-height: 70vh; padding: 8px; border: 1px solid var(--45b-grey-800, #3a3b3f); }
+@media (max-width: 768px) {
+  html.zoom-from-strip .zoom-view img { max-width: 100%; }
+}
+@media (max-width: 768px) {
+  .markdown-section .vscroll-cards li { flex-basis: 78vw; }
+  .markdown-section .vscroll-cards li:has(.pair) { flex-basis: 88vw; }
+}
+
+/* The Copy button on a code block (kb-copy.js, 2026-12-30), where the theme
+   writes the language. The code starts below it, so on a phone the button
+   never covers the first line. */
+.markdown-section pre.has-copy::after { content: none; }
+.markdown-section pre.has-copy code { padding-top: 3.6rem; }
+.markdown-section .kbcopy { position: absolute; top: .6rem; right: .6rem; min-height: 2.4rem; padding: .35rem 1.1rem; border-radius: 999px; border: 2px solid var(--45b-alt-accent); background: var(--45b-surface); color: var(--45b-text); font: 600 .95rem/1.25 var(--45b-font-body, "Chivo"), sans-serif; cursor: pointer; }
+.markdown-section .kbcopy:hover, .markdown-section .kbcopy:focus-visible { background: var(--45b-indigo-500, #4455BB); color: #fff; outline: none; }
+.markdown-section .kbcopy.is-done { border-color: var(--45b-green-300); }

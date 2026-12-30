@@ -1,0 +1,85 @@
+/* 45b-core 0.3.0 - what 45b-ui.js lays over every page: the image viewer and
+ * the 45B badge. Served as /assets/45b-overlays.css, beside 45b-base.css,
+ * which imports it; the knowledgebase's kb.css imports it by absolute URL.
+ * Authority: notes/45b-design/45b-design.md, "Shared behaviours" (HQ).
+ * Needs the tokens (45b-tokens.css) loaded first.
+ */
+
+/* ---- IMAGE VIEWER (2026-12-15). An image that opts in (data-zoom, inside a
+   [data-zoom-images] container, or in knowledgebase content) opens full page;
+   a click outside it, Esc or the browser's back closes it. */
+img.zoomable { cursor: zoom-in; }
+img.zoomable:focus-visible { outline: 2px solid var(--45b-indigo-300); outline-offset: 3px; }
+
+html.zoom-open, html.zoom-open body { overflow: hidden; }
+.zoom-view {
+  position: fixed; inset: 0; z-index: 1000; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgb(18 19 20 / .94);
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+  animation: zoom-in-view .15s ease-out;
+}
+.zoom-view img {
+  display: block; max-width: 100%; max-height: calc(100% - 3.5rem);
+  width: auto; height: auto; object-fit: contain;
+  border-radius: var(--45b-radius-sm, 8px);
+  background: var(--45b-bg-2, #1b1c20);
+  cursor: default;
+  box-shadow: 0 10px 40px rgb(0 0 0 / .5);
+}
+.zoom-view figcaption {
+  max-width: 46rem; margin: 0; text-align: center;
+  color: var(--45b-grey-200, #ddd); font: 400 .95rem/1.4 var(--45b-font-body, system-ui, sans-serif);
+  cursor: default;
+}
+.zoom-close {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+  width: 44px; height: 44px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--45b-grey-800, #3a3b3f); border-radius: 999px;
+  background: var(--45b-bg-2, #1b1c20); color: var(--45b-head, #f2f2ee);
+  font: 400 1.6rem/1 system-ui, sans-serif; cursor: pointer;
+}
+.zoom-close:hover { border-color: var(--45b-indigo-400, #7885ce); }
+.zoom-close:focus-visible { outline: 2px solid var(--45b-indigo-300, #a5adde); outline-offset: 2px; }
+@keyframes zoom-in-view { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- THE 45B BADGE (2026-12-15). The bare 45B logo, bottom right, linking to
+   45b.io in a new tab. Wider screens: fixed in the corner, quiet until
+   pointed at. Phones (under 48rem): never over content - it sits at the very
+   end of the page, after the footer, right-aligned. A page opts out with
+   data-no-badge on <html> or <body>. */
+.b45-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0; box-sizing: border-box;
+  border: 1px solid var(--45b-indigo-500, #4455bb); border-radius: 50%;
+  background: rgb(27 28 32 / .88);
+  text-decoration: none; line-height: 0;
+  opacity: .8; transition: opacity .15s ease, border-color .15s ease;
+}
+.b45-badge:hover, .b45-badge:focus-visible { opacity: 1; border-color: var(--45b-indigo-400, #7885ce); }
+.b45-badge:focus-visible { outline: 2px solid var(--45b-indigo-300, #a5adde); outline-offset: 2px; }
+.b45-badge svg { display: block; width: 28px; height: auto; }
+.b45-badge-wrap {
+  position: fixed; z-index: 900;
+  right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+}
+html.zoom-open .b45-badge-wrap { display: none; }
+@media (max-width: 47.99rem) {
+  .b45-badge-wrap {
+    position: static; display: flex; justify-content: flex-end;
+    padding: 12px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom));
+    background: var(--45b-bg, #121314);
+  }
+}
+@media print { .b45-badge-wrap { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .zoom-view { animation: none; }
+  .b45-badge { transition: none; }
+}

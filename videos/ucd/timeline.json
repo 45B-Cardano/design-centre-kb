@@ -1,0 +1,108 @@
+{
+ "total": 135.577,
+ "fps": 30,
+ "scenes": {
+  "s1": {
+   "start": 0.0,
+   "dur": 7.429,
+   "voice_start": 0.8
+  },
+  "s2": {
+   "start": 7.429,
+   "dur": 21.375,
+   "voice_start": 8.029
+  },
+  "s3": {
+   "start": 28.804,
+   "dur": 13.363,
+   "voice_start": 29.404
+  },
+  "s4a": {
+   "start": 42.167,
+   "dur": 13.71,
+   "voice_start": 42.767
+  },
+  "s4b": {
+   "start": 55.877,
+   "dur": 11.811,
+   "voice_start": 56.377
+  },
+  "s4c": {
+   "start": 67.688,
+   "dur": 9.766,
+   "voice_start": 68.188
+  },
+  "s4d": {
+   "start": 77.454,
+   "dur": 10.195,
+   "voice_start": 77.954
+  },
+  "s5": {
+   "start": 87.649,
+   "dur": 12.148,
+   "voice_start": 88.249
+  },
+  "s6": {
+   "start": 99.797,
+   "dur": 19.371,
+   "voice_start": 100.397
+  },
+  "s7": {
+   "start": 119.168,
+   "dur": 16.409,
+   "voice_start": 119.968
+  }
+ },
+ "vo": [
+  [
+   0.8,
+   "s1",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   8.029,
+   "s2",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   29.404,
+   "s3",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   42.767,
+   "s4a",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   56.377,
+   "s4b",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   68.188,
+   "s4c",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   77.954,
+   "s4d",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   88.249,
+   "s5",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   100.397,
+   "s6",
+   "all sentences, contiguous (gap 0.42 s)"
+  ],
+  [
+   119.968,
+   "s7",
+   "all sentences, contiguous (gap 0.42 s)"
+  ]
+ ]
+}

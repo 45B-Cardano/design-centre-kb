@@ -1,0 +1,22 @@
+.t1 { position:absolute; left:120px; top:110px; width:1680px; line-height:1.08; }
+.sheet { position:absolute; left:120px; top:90px; width:1090px; box-sizing:border-box; padding:22px 44px; background:var(--card); border-radius:28px; border-top:8px solid var(--indigo); }
+.sheet .hd { font-family:"Audiowide"; font-size:46px; color:var(--head); padding-bottom:8px; }
+.r { display:flex; justify-content:space-between; font-size:50px; line-height:62px; padding:11px 0; color:var(--body); font-weight:600; }
+.r.sum { border-top:4px solid #666; color:var(--head); font-weight:800; }
+.r.time { color:#a5adde; } .r.real { border-top:4px solid #666; color:var(--coral); font-weight:800; } .r.inc { color:var(--green); font-weight:800; }
+.read { position:absolute; left:1370px; top:300px; width:450px; font-family:"Audiowide"; font-size:92px; color:var(--head); line-height:1.1; }
+.read small { display:block; font-family:"Chivo"; font-size:48px; font-weight:700; line-height:1.2; margin-top:14px; color:var(--body); }
+.pencil { position:absolute; width:120px; height:120px; }
+.lv { position:absolute; width:390px; box-sizing:border-box; padding:22px 20px; border-radius:22px 22px 0 0; background:var(--card); border-top:10px solid var(--indigo); color:var(--body); font-size:42px; line-height:1.2; font-weight:600; }
+.lv b { display:block; font-family:"Audiowide"; font-weight:400; font-size:42px; color:var(--head); margin-bottom:12px; }
+.lv.here { background:none; border:8px solid var(--green); }
+.pin { position:absolute; left:550px; width:390px; text-align:center; font-size:46px; font-weight:800; color:var(--green); }
+.card { position:absolute; top:260px; width:815px; height:600px; box-sizing:border-box; padding:36px 40px; background:var(--card); border-radius:28px; border-top:8px solid var(--indigo); }
+.card .p { font-size:54px; font-weight:700; color:var(--body); } .card .v { font-family:"Audiowide"; font-size:92px; color:var(--head); margin:8px 0 26px; }
+.dotsv { display:flex; flex-wrap:wrap; gap:14px; } .dotsv i { width:46px; height:46px; border-radius:12px; background:var(--green); }
+.lab { position:absolute; left:120px; font-size:56px; font-weight:700; color:var(--head); }
+.bar { position:absolute; left:120px; height:130px; border-radius:20px; transform-origin:left center; }
+.num2 { position:absolute; font-family:"Audiowide"; font-size:84px; line-height:130px; }
+.trio { position:absolute; left:120px; right:120px; top:380px; display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+.trio div { background:var(--card); border-radius:28px; border-top:8px solid var(--indigo); padding:44px 20px; text-align:center; font-size:64px; font-weight:800; color:var(--head); }
+.url { position:absolute; left:120px; right:120px; top:690px; text-align:center; font-size:56px; color:var(--green); font-weight:700; }

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond UCD — a quick tour</title>
+<style>
+@font-face { font-family: "Audiowide"; src: url(data:font/ttf;base64,__AUDIOWIDE__) format("truetype"); }
+@font-face { font-family: "Chivo"; src: url(data:font/ttf;base64,__CHIVO__) format("truetype"); font-weight: 100 900; }
+:root { --ground:#121314; --card:#2a2a2a; --indigo:#4455BB; --green:#aaddaa; --coral:#ec6476; --body:#dddddd; --head:#f2f2ee; }
+html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+body.playing.idle { cursor:none; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; background:var(--ground);
+  transform-origin:center; font-family:"Chivo", sans-serif; color:var(--body); overflow:hidden; }
+.scene { position:absolute; inset:0; opacity:0; }
+.a { will-change:opacity, transform; opacity:0; }
+h1, .h { font-family:"Audiowide", sans-serif; color:var(--head); font-weight:400; margin:0; }
+
+/* title */
+.kicker { position:absolute; left:120px; top:120px; font-size:44px; color:var(--indigo); font-family:"Audiowide"; letter-spacing:2px; }
+.bigtitle { position:absolute; left:120px; top:250px; width:1680px; font-size:150px; line-height:1.08; }
+.qrow { position:absolute; left:120px; top:640px; display:flex; gap:36px; }
+.q { background:var(--card); border-radius:28px; padding:30px 40px; font-size:46px; font-weight:700; color:var(--head);
+  border-top:8px solid var(--indigo); }
+.screen { position:absolute; right:160px; top:220px; width:300px; height:520px; border:10px solid var(--body); border-radius:44px; }
+.screen i { position:absolute; left:40px; right:40px; height:26px; border-radius:13px; background:#444; }
+.grid9 { position:absolute; left:120px; right:120px; top:300px; display:grid; grid-template-columns:repeat(3, 1fr); gap:30px; }
+.cell { background:var(--card); border-radius:26px; padding:26px 30px; display:flex; align-items:center; gap:24px; font-size:40px; font-weight:700; color:var(--head); }
+.cell b { flex:none; width:70px; height:70px; border-radius:50%; background:var(--indigo); color:#fff; display:grid; place-items:center; font-family:"Audiowide"; font-size:40px; font-weight:400; }
+
+/* sections */
+.num { position:absolute; left:120px; top:120px; width:190px; height:190px; border-radius:50%; background:var(--indigo);
+  display:grid; place-items:center; font-family:"Audiowide"; font-size:120px; color:#fff; }
+.stitle { position:absolute; left:350px; top:110px; width:1450px; font-size:110px; line-height:1.08; }
+.stitle.long { font-size:86px; }
+.sub { position:absolute; left:350px; top:var(--subtop, 260px); font-size:52px; color:var(--green); font-weight:700; }
+.chips { position:absolute; left:120px; right:120px; top:470px; display:flex; flex-wrap:wrap; gap:24px 30px; }
+.chip { background:var(--card); border-radius:999px; padding:20px 46px; font-size:52px; font-weight:700; color:var(--head);
+  border:4px solid var(--indigo); }
+.chip.warn { border-color:var(--coral); }
+.chip.good { border-color:var(--green); }
+
+/* progress */
+#dots { position:absolute; right:120px; top:60px; display:flex; gap:16px; }
+#dots span { width:22px; height:22px; border-radius:50%; background:#333; transition:background .4s; }
+#dots span.on { background:var(--indigo); }
+#dots span.done { background:#556; }
+
+/* caption band */
+#cap { position:absolute; left:0; right:0; top:900px; height:150px; background:#0b0b0c; border-top:4px solid var(--indigo);
+  display:flex; align-items:center; justify-content:center; font-size:70px; font-weight:700; color:var(--head); }
+#capt { transition:opacity .25s; }
+
+/* closing */
+.three { position:absolute; left:120px; right:120px; top:330px; display:flex; flex-direction:column; gap:26px; }
+.row { background:var(--card); border-radius:26px; padding:24px 34px; font-size:50px; font-weight:700; color:var(--head); display:flex; gap:26px; align-items:center; }
+.row b { flex:none; width:64px; height:64px; border-radius:50%; background:var(--green); color:var(--ground); display:grid; place-items:center; font-family:"Audiowide"; font-size:36px; font-weight:400; }
+.where { position:absolute; left:120px; right:120px; top:330px; text-align:center; }
+.where .pill { display:inline-block; margin-top:40px; background:var(--indigo); color:#fff; border-radius:999px; padding:30px 70px; font-size:60px; font-weight:700; }
+.where .url { margin-top:40px; font-size:52px; color:var(--green); font-weight:700; }
+
+/* player chrome (knowledgebase embed, 2026-12-21): sized in real pixels of the frame, not the 1920 stage */
+#big { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:84px; height:84px; border-radius:50%; border:0;
+  background:var(--indigo); color:#fff; display:grid; place-items:center; cursor:pointer; z-index:10; box-shadow:0 6px 30px rgba(0,0,0,.5); }
+#big svg { width:34px; height:34px; margin-left:5px; }
+body.started #big { display:none; }
+#ctl { position:fixed; left:0; right:0; bottom:0; z-index:9; display:flex; align-items:center; gap:10px; padding:22px 12px 8px;
+  background:linear-gradient(transparent, rgba(0,0,0,.75)); font:600 13px/1 "Chivo", system-ui, sans-serif; color:#eee;
+  transition:opacity .3s; }
+body.playing.idle #ctl { opacity:0; }
+#ctl button { flex:none; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:#fff; cursor:pointer; display:grid; place-items:center; padding:0; }
+#ctl button:hover, #ctl button:focus-visible { background:rgba(255,255,255,.15); outline:none; }
+#ctl svg { width:20px; height:20px; }
+#bar { flex:1; height:24px; display:flex; align-items:center; cursor:pointer; touch-action:none; }
+#track { position:relative; flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,.25); }
+#fill { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:3px; background:var(--indigo); }
+#knob { position:absolute; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:#fff; left:0; }
+#ticks i { position:absolute; top:-1px; bottom:-1px; width:2px; background:rgba(0,0,0,.55); }
+#tm { flex:none; font-variant-numeric:tabular-nums; min-width:76px; text-align:right; }
+@media (max-width:420px) { #tm { min-width:0; font-size:11px; } #ctl { gap:4px; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div>
+  <div id="scenes"></div>
+  <div id="cap"><span id="capt"></span></div>
+</div>
+<button id="big" aria-label="Play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<div id="ctl">
+  <button id="pp" aria-label="Play"></button>
+  <div id="bar" role="slider" aria-label="Seek" tabindex="0"><div id="track"><div id="ticks"></div><div id="fill"></div><div id="knob"></div></div></div>
+  <span id="tm">0:00</span>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<audio id="au" preload="auto" src="__AUDIO_SRC__"></audio>
+<script>
+const CUES = __CUES__;
+// Visual beats are tied to narration lines: [lineIndex, fraction of that line].
+const SEC = {
+  s1: { title: "Process and strategy", sub: "Before the screen",
+        cap: ["Section 1", "Process and strategy", "What is worth building?", "Find the seams"],
+        chips: [["Double Diamond",3,0.03],["Jobs to be Done",3,0.18],["Lean UX",3,0.33],["Service blueprints",3,0.45]] },
+  s2: { title: "Behavior and cognition", sub: "How people actually decide",
+        cap: ["Section 2", "Behavior and cognition", "How people decide", "Friction on purpose"],
+        chips: [["Mental models",3,0.0],["Cognitive load",3,0.17],["Friction, on purpose",3,0.32],["Trust calibration",3,0.72]] },
+  s3: { title: "Accessibility and inclusion", sub: "Nobody left out",
+        cap: ["Section 3", "Accessibility and inclusion", "Barriers in today's wallets", "Built for everyone"],
+        chips: [["Seed phrases",2,0.0,"warn"],["Tiny address differences",2,0.18,"warn"],["Pop-ups that time out",2,0.55,"warn"],
+                ["WCAG 2.2",3,0.15,"good"],["Slow connections",3,0.38,"good"],["Plain, local language",3,0.72,"good"]] },
+  s4: { title: "Content design and UX writing", sub: "Words as a safety layer",
+        cap: ["Section 4", "Content design and UX writing", "A language problem", "Words as a safety layer"],
+        chips: [["“Update inline datum”",2,0.45,"warn"],["“Confirm Alice as beneficiary”",3,0.0,"good"],["One vocabulary",3,0.3]] },
+  s5: { title: "Ethics and safety", sub: "No tricks, no blind signing",
+        cap: ["Section 5", "Ethics and safety", "Safe by design"],
+        chips: [["Deceptive design audits",2,0.03],["Readable previews",2,0.3],["Designing against attackers",2,0.62]] },
+  s6: { title: "Design systems and design ops", sub: "For small teams",
+        cap: ["Section 6", "Design systems and ops", "Small teams, shared kit"],
+        chips: [["Design tokens",2,0.0],["Light design ops",2,0.3],["1–2 designers, many devs",2,0.6]] },
+  s7: { title: "Research in pseudonymous communities", sub: "Decentralized, too", long: true,
+        cap: ["Section 7", "Research in communities", "Research without faces"],
+        chips: [["Unmoderated remote testing",2,0.0],["On-chain behavior, with care",2,0.3],["Governance-aware co-design",2,0.68]] },
+  s8: { title: "Web3-native shifts", sub: "And where Cardano stands",
+        cap: ["Section 8", "Web3-native shifts", "Where Cardano stands"],
+        chips: [["Passkeys",2,0.0],["Seedless onboarding",2,0.12],["Programmable wallets",2,0.3],["Intents",2,0.5]] },
+  s9: { title: "Design in the AI era", sub: "Fast, but accountable",
+        cap: ["Section 9", "Design in the AI era", "Faster research and prototypes", "Value needs a human"],
+        chips: [["AI-assisted research",2,0.0],["Prototypes in hours",2,0.3],["Generative UI",2,0.6],["Humans own the risk",3,0.5,"good"]] },
+};
+const TITLES = ["Process and strategy","Behavior and cognition","Accessibility and inclusion","Content design and UX writing",
+  "Ethics and safety","Design systems and ops","Research in communities","Web3-native shifts","Design in the AI era"];
+
+const au = document.getElementById("au"), host = document.getElementById("scenes");
+const at = (sc, li, f) => sc.lines[li].t + f * sc.lines[li].d;
+const items = [];   // {el, t, kind}
+const caps = [];    // {t, text}
+function el(parent, cls, html, t, kind) {
+  const e = document.createElement("div"); e.className = cls + (t != null ? " a" : ""); if (html != null) e.innerHTML = html;
+  parent.appendChild(e); if (t != null) items.push({ el: e, t, kind: kind || "up" }); return e;
+}
+const scenes = CUES.scenes.map((sc, idx) => {
+  const d = el(host, "scene"); sc.el = d;
+  sc.end = idx + 1 < CUES.scenes.length ? CUES.scenes[idx + 1].start : CUES.total + 1;
+  if (sc.key === "intro") {
+    el(d, "kicker", "45B · CARDANO DESIGN CENTRE", sc.start + 0.4);
+    el(d, "h bigtitle", "Beyond user&#8209;centric design", sc.lines[0].t - 0.2, "scale");
+    const s = el(d, "screen", "<i style='top:70px'></i><i style='top:130px;right:110px'></i><i style='top:190px'></i><i style='top:400px;background:#4455BB;height:60px;border-radius:30px'></i>", at(sc,1,0.05), "scale");
+    const qr = el(d, "qrow");
+    [["Right product?",0.02],["Holds together?",0.25],["Stays safe?",0.7]].forEach(([q, f]) => el(qr, "q", q, at(sc,2,f)));
+    caps.push({ t: sc.start, text: "" }, { t: sc.lines[1].t, text: "One screen, usable?" }, { t: sc.lines[2].t, text: "Bigger questions" }, { t: sc.lines[3].t, text: "Nine sections" });
+    // the nine-section overview replaces the questions on the last line
+    const g = el(d, "grid9", null, sc.lines[3].t, "fade"); g.dataset.out = "";
+    TITLES.forEach((n, i) => el(g, "cell", `<b>${i + 1}</b><span>${n}</span>`, sc.lines[3].t + 0.15 * i));
+    sc.swap = { out: [s, qr, d.querySelector(".bigtitle")], at: sc.lines[3].t - 0.3 };
+  } else if (sc.key === "outro") {
+    el(d, "h bigtitle", "Where do we start?", sc.lines[0].t - 0.2, "scale").style.top = "110px";
+    d.querySelector(".bigtitle").style.fontSize = "110px";
+    const th = el(d, "three");
+    [["Content design for eUTxO and Hydra",0.25],["Service blueprints",0.62],["Safety and seedless onboarding",0.78]]
+      .forEach(([n, f], i) => el(th, "row", `<b>${i + 1}</b><span>${n}</span>`, at(sc,1,f)));
+    const w = el(d, "where", `<div class="h" style="font-size:96px">Pick your section</div>
+      <div class="pill">Join a call</div><div class="url">design.45b.io/calls</div>`, sc.lines[2].t + 0.2, "scale");
+    sc.swap = { out: [th, d.querySelector(".bigtitle")], at: sc.lines[2].t - 0.1 };
+    caps.push({ t: sc.start, text: "" }, { t: sc.lines[1].t, text: "Three directions" }, { t: sc.lines[2].t, text: "Tell us what's missing" });
+  } else {
+    const S = SEC[sc.key], n = +sc.key.slice(1);
+    el(d, "num", n, sc.lines[0].t - 0.15, "scale");
+    el(d, "h stitle" + (S.long ? " long" : ""), S.title, sc.lines[1].t - 0.1);
+    const sub = el(d, "sub", S.sub, sc.lines[1].t + sc.lines[1].d * 0.6);
+    const ch = el(d, "chips");   // sub and chips are placed under the title by layoutSections()
+    S.chips.forEach(([txt, li, f, k]) => el(ch, "chip" + (k ? " " + k : ""), txt, at(sc, li, f), "scale"));
+    S.cap.forEach((c, i) => caps.push({ t: i === 0 ? sc.start : sc.lines[i].t, text: c }));
+  }
+  return sc;
+});
+const dots = document.getElementById("dots");
+for (let i = 0; i < 9; i++) dots.appendChild(document.createElement("span"));
+
+// A section title can wrap to two lines: put the subheading and the chips under its real height.
+function layoutSections() {
+  for (const sc of scenes) {
+    const ti = sc.el.querySelector(".stitle"); if (!ti) continue;
+    const shown = sc.el.style.display; sc.el.style.display = "";
+    const sub = sc.el.querySelector(".sub"), ch = sc.el.querySelector(".chips");
+    const subTop = ti.offsetTop + ti.offsetHeight + 16;
+    sub.style.top = subTop + "px";
+    ch.style.top = Math.max(470, subTop + sub.offsetHeight + 40) + "px";
+    sc.el.style.display = shown;
+  }
+}
+layoutSections(); document.fonts.ready.then(layoutSections);
+const ease = p => p < 0 ? 0 : p > 1 ? 1 : 1 - Math.pow(1 - p, 3);
+const capt = document.getElementById("capt"); let lastCap = null;
+function draw(t) {
+  for (const sc of scenes) {
+    const vis = ease((t - sc.start) / 0.45) * (1 - ease((t - sc.end + 0.1) / 0.4));
+    sc.el.style.opacity = vis; sc.el.style.display = vis > 0 ? "" : "none";
+    if (sc.swap) sc.swapO = 1 - ease((t - sc.swap.at) / 0.4);
+  }
+  for (const it of items) {
+    const p = ease((t - it.t) / 0.5);
+    let o = p;
+    const sc = scenes.find(s => s.el.contains(it.el));
+    if (sc && sc.swap && sc.swap.out.some(x => x === it.el || x.contains(it.el))) o *= sc.swapO;
+    it.el.style.opacity = o;
+    it.el.style.transform = it.kind === "scale" ? `scale(${0.92 + 0.08 * p})` : it.kind === "fade" ? "" : `translateY(${(1 - p) * 26}px)`;
+  }
+  let c = ""; for (const k of caps) if (t >= k.t) c = k.text;
+  if (c !== lastCap) { capt.textContent = c; lastCap = c; }
+  const cur = scenes.findIndex(s => t >= s.start && t < s.end);
+  [...dots.children].forEach((d, i) => { d.className = cur === i + 1 ? "on" : cur > i + 1 ? "done" : ""; });
+  dots.style.opacity = cur >= 1 && cur <= 9 ? 1 : 0;
+}
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById("stage").style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", fit); fit();
+// ---- player: looks like a video, is this page. Before the first play it shows the nine-section grid as its poster.
+const POSTER = 19, B = document.body, pp = document.getElementById("pp"), bar = document.getElementById("bar"),
+  fill = document.getElementById("fill"), knob = document.getElementById("knob"), tm = document.getElementById("tm"), fs = document.getElementById("fs");
+const ICON = { play: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>',
+               pause: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>' };
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const CHAPTERS = CUES.scenes.map(s => s.start);
+CHAPTERS.slice(1).forEach(c => { const i = document.createElement("i"); i.style.left = (100 * c / CUES.total) + "%"; document.getElementById("ticks").appendChild(i); });
+let lastPost = -1, idleT;
+function frame() {
+  const t = B.classList.contains("started") ? au.currentTime : POSTER;
+  draw(t);
+  const f = Math.min(1, au.currentTime / CUES.total) * 100;
+  fill.style.width = f + "%"; knob.style.left = f + "%";
+  tm.textContent = `${mmss(au.currentTime)} / ${mmss(CUES.total)}`;
+  // tell the page around us where we are, for its chapter buttons (same origin)
+  const q = Math.floor(au.currentTime * 4) + (au.paused ? 0 : 0.5);
+  if (q !== lastPost && parent !== window) { lastPost = q; parent.postMessage({ kbhv: 1, t: au.currentTime, playing: !au.paused }, location.origin); }
+  requestAnimationFrame(frame);
+}
+function play() { B.classList.add("started"); const p = au.play(); if (p && p.catch) p.catch(() => {}); }
+function pause() { au.pause(); }
+function toggle() { au.paused ? play() : pause(); }
+function seek(t, go) { B.classList.add("started"); au.currentTime = Math.max(0, Math.min(CUES.total - 0.05, t)); if (go) play(); wake(); }
+function setIcon() { const on = !au.paused; B.classList.toggle("playing", on); pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute("aria-label", on ? "Pause" : "Play"); }
+au.addEventListener("play", setIcon); au.addEventListener("pause", setIcon); au.addEventListener("ended", setIcon); setIcon();
+function wake() { B.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => B.classList.add("idle"), 2500); }
+addEventListener("pointermove", wake); addEventListener("pointerdown", wake);
+document.getElementById("big").onclick = play;
+document.getElementById("stage").onclick = toggle;
+pp.onclick = toggle;
+function fitFs() { fs.hidden = !document.fullscreenEnabled; }
+fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+fitFs();
+function posAt(e) { const r = document.getElementById("track").getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * CUES.total; }
+bar.addEventListener("pointerdown", e => { bar.setPointerCapture(e.pointerId); seek(posAt(e)); bar.onpointermove = ev => seek(posAt(ev)); });
+bar.addEventListener("pointerup", () => { bar.onpointermove = null; });
+addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowRight") seek(au.currentTime + 5);
+  else if (e.key === "ArrowLeft") seek(au.currentTime - 5);
+  else if (e.key === "Home") seek(0);
+  else if ((e.key === "f" || e.key === "F") && document.fullscreenEnabled) fs.onclick();
+});
+// the page around us calls these directly (same origin), inside the click, so iOS lets the audio start
+window.player = { seek, play, pause, toggle, chapters: CHAPTERS, get time() { return au.currentTime; }, get paused() { return au.paused; } };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

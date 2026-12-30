@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow one fee</title>
+<style>
+@font-face { font-family: "Audiowide"; src: url(../../assets/fonts/Audiowide-Regular.ttf) format("truetype"); }
+@font-face { font-family: "Chivo"; src: url(../../assets/fonts/Chivo-VariableFont_wght.ttf) format("truetype"); font-weight: 100 900; }
+:root { --ground:#121314; --card:#2a2a2a; --indigo:#4455BB; --green:#aaddaa; --coral:#ec6476; --body:#dddddd; --head:#f2f2ee; }
+html, body { margin:0; height:100%; background:#000; overflow:hidden; }
+body.playing.idle { cursor:none; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; background:var(--ground);
+  transform-origin:center; font-family:"Chivo", sans-serif; color:var(--body); overflow:hidden; }
+.scene { position:absolute; inset:0; opacity:0; }
+.a { will-change:opacity, transform; opacity:0; }
+h1, .h { font-family:"Audiowide", sans-serif; color:var(--head); font-weight:400; margin:0; }
+
+/* title */
+.kicker { position:absolute; left:120px; top:120px; font-size:44px; color:var(--indigo); font-family:"Audiowide"; letter-spacing:2px; }
+.bigtitle { position:absolute; left:120px; top:250px; width:1680px; font-size:150px; line-height:1.08; }
+.qrow { position:absolute; left:120px; top:640px; display:flex; gap:36px; }
+.q { background:var(--card); border-radius:28px; padding:30px 40px; font-size:46px; font-weight:700; color:var(--head);
+  border-top:8px solid var(--indigo); }
+.screen { position:absolute; right:160px; top:220px; width:300px; height:520px; border:10px solid var(--body); border-radius:44px; }
+.screen i { position:absolute; left:40px; right:40px; height:26px; border-radius:13px; background:#444; }
+.grid9 { position:absolute; left:120px; right:120px; top:300px; display:grid; grid-template-columns:repeat(3, 1fr); gap:30px; }
+.cell { background:var(--card); border-radius:26px; padding:26px 30px; display:flex; align-items:center; gap:24px; font-size:40px; font-weight:700; color:var(--head); }
+.cell b { flex:none; width:70px; height:70px; border-radius:50%; background:var(--indigo); color:#fff; display:grid; place-items:center; font-family:"Audiowide"; font-size:40px; font-weight:400; }
+
+/* sections */
+.num { position:absolute; left:120px; top:120px; width:190px; height:190px; border-radius:50%; background:var(--indigo);
+  display:grid; place-items:center; font-family:"Audiowide"; font-size:120px; color:#fff; }
+.stitle { position:absolute; left:350px; top:110px; width:1450px; font-size:110px; line-height:1.08; }
+.stitle.long { font-size:86px; }
+.sub { position:absolute; left:350px; top:var(--subtop, 260px); font-size:52px; color:var(--green); font-weight:700; }
+.chips { position:absolute; left:120px; right:120px; top:470px; display:flex; flex-wrap:wrap; gap:24px 30px; }
+.chip { background:var(--card); border-radius:999px; padding:20px 46px; font-size:52px; font-weight:700; color:var(--head);
+  border:4px solid var(--indigo); }
+.chip.warn { border-color:var(--coral); }
+.chip.good { border-color:var(--green); }
+
+/* progress */
+#dots { position:absolute; right:120px; top:60px; display:flex; gap:16px; }
+#dots span { width:22px; height:22px; border-radius:50%; background:#333; transition:background .4s; }
+#dots span.on { background:var(--indigo); }
+#dots span.done { background:#556; }
+
+/* caption band */
+#cap { position:absolute; left:0; right:0; top:900px; height:150px; background:#0b0b0c; border-top:4px solid var(--indigo);
+  display:flex; align-items:center; justify-content:center; font-size:70px; font-weight:700; color:var(--head); }
+#capt { transition:opacity .25s; }
+
+/* closing */
+.three { position:absolute; left:120px; right:120px; top:330px; display:flex; flex-direction:column; gap:26px; }
+.row { background:var(--card); border-radius:26px; padding:24px 34px; font-size:50px; font-weight:700; color:var(--head); display:flex; gap:26px; align-items:center; }
+.row b { flex:none; width:64px; height:64px; border-radius:50%; background:var(--green); color:var(--ground); display:grid; place-items:center; font-family:"Audiowide"; font-size:36px; font-weight:400; }
+.where { position:absolute; left:120px; right:120px; top:330px; text-align:center; }
+.where .pill { display:inline-block; margin-top:40px; background:var(--indigo); color:#fff; border-radius:999px; padding:30px 70px; font-size:60px; font-weight:700; }
+.where .url { margin-top:40px; font-size:52px; color:var(--green); font-weight:700; }
+
+.swap { position:absolute; left:120px; right:120px; top:80px; height:110px; display:flex; align-items:center; gap:36px; font-family:"Audiowide"; font-size:64px; color:var(--head); }
+.rail { position:absolute; left:176px; top:200px; width:8px; height:610px; background:#3a3b3f; transform-origin:top; }
+.who { position:absolute; left:290px; right:120px; height:116px; box-sizing:border-box; padding:0 28px 0 36px; border-radius:24px; background:var(--card); display:flex; align-items:center; justify-content:space-between; font-size:50px; font-weight:700; color:var(--head); }
+.who span { font-size:44px; font-weight:800; color:#f0c987; } .who.yes span { color:var(--green); } .who.no span { color:var(--coral); }
+.coin { position:absolute; width:100px; height:100px; border-radius:50%; background:var(--green); color:#121314; display:grid; place-items:center; font-family:"Audiowide"; font-size:52px; box-shadow:0 0 0 10px #121314; }
+.two { position:absolute; left:120px; width:1680px; font-size:84px; line-height:1.2; font-weight:800; color:var(--head); }
+.two b { display:inline-block; width:200px; font-family:"Audiowide"; font-weight:400; font-size:150px; color:var(--green); vertical-align:middle; }
+.mid { position:absolute; left:120px; width:1680px; top:250px; text-align:center; line-height:1.12; }
+
+
+/* player chrome (knowledgebase embed, 2026-12-21): sized in real pixels of the frame, not the 1920 stage */
+#big { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:84px; height:84px; border-radius:50%; border:0;
+  background:var(--indigo); color:#fff; display:grid; place-items:center; cursor:pointer; z-index:10; box-shadow:0 6px 30px rgba(0,0,0,.5); }
+#big svg { width:34px; height:34px; margin-left:5px; }
+body.started #big { display:none; }
+#ctl { position:fixed; left:0; right:0; bottom:0; z-index:9; display:flex; align-items:center; gap:10px; padding:22px 12px 8px;
+  background:linear-gradient(transparent, rgba(0,0,0,.75)); font:600 13px/1 "Chivo", system-ui, sans-serif; color:#eee;
+  transition:opacity .3s; }
+body.playing.idle #ctl { opacity:0; }
+#ctl button { flex:none; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:#fff; cursor:pointer; display:grid; place-items:center; padding:0; }
+#ctl button:hover, #ctl button:focus-visible { background:rgba(255,255,255,.15); outline:none; }
+#ctl svg { width:20px; height:20px; }
+#bar { flex:1; height:24px; display:flex; align-items:center; cursor:pointer; touch-action:none; }
+#track { position:relative; flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,.25); }
+#fill { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:3px; background:var(--indigo); }
+#knob { position:absolute; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; background:#fff; left:0; }
+#ticks i { position:absolute; top:-1px; bottom:-1px; width:2px; background:rgba(0,0,0,.55); }
+#tm { flex:none; font-variant-numeric:tabular-nums; min-width:76px; text-align:right; }
+@media (max-width:420px) { #tm { min-width:0; font-size:11px; } #ctl { gap:4px; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div>
+  <div id="scenes"></div>
+  <div id="cap"><span id="capt"></span></div>
+</div>
+<button id="big" aria-label="Play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+<div id="ctl">
+  <button id="pp" aria-label="Play"></button>
+  <div id="bar" role="slider" aria-label="Seek" tabindex="0"><div id="track"><div id="ticks"></div><div id="fill"></div><div id="knob"></div></div></div>
+  <span id="tm">0:00</span>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+<audio id="au" preload="auto" src="follow-one-fee.m4a"></audio>
+<script>
+const CUES = {"total": 44.91, "scenes": [{"key": "title", "start": 0.0, "lines": [{"t": 1.5, "d": 0.968, "text": "Follow one fee."}, {"t": 3.468, "d": 4.232, "text": "Someone uses an app to swap one hundred ADA for a token. Who earns?"}]}, {"key": "rows", "start": 8.75, "lines": [{"t": 9.15, "d": 6.872, "text": "The network does. The transaction fee goes into a shared pot, for stake pools, the people who delegate to them, and the treasury."}, {"t": 16.472, "d": 2.105, "text": "The app earns only if it adds its own fee."}, {"t": 19.027, "d": 2.86, "text": "The wallet, only if it adds one too, or the app shares."}, {"t": 22.337, "d": 3.665, "text": "The service that supplied the data, only if someone pays for a plan."}, {"t": 26.452, "d": 3.25, "text": "And whoever taught this person what a wallet is? Almost never."}]}, {"key": "close", "start": 30.75, "lines": [{"t": 31.152, "d": 3.535, "text": "The first one is automatic. Every other one is a design decision."}, {"t": 35.137, "d": 2.098, "text": "When nobody makes it, the answer is zero."}, {"t": 37.685, "d": 2.571, "text": "So, in your product, who decides where the money goes?"}]}]};
+const au = document.getElementById("au"), host = document.getElementById("scenes");
+const at = (sc, li, f) => sc.lines[li].t + f * sc.lines[li].d;
+const items = [];   // {el, t, kind}
+const caps = [];    // {t, text}
+// t: when it appears; e.outAt: when it goes; kind: up | scale | fade | grow (a bar, from the left)
+function el(parent, cls, html, t, kind) {
+  const e = document.createElement("div"); e.className = cls + (t != null ? " a" : ""); if (html != null) e.innerHTML = html;
+  parent.appendChild(e); if (t != null) items.push({ el: e, t, kind: kind || "up" }); return e;
+}
+const moves = [];   // {el, keys: [[t, x, y], ...]}: glides to each point in turn
+const POSTER = 30.0;
+const put = (e, s) => { Object.assign(e.style, s); return e; };
+const SCN = {
+  title(sc, d) {
+    el(d, "kicker", "45B · CARDANO DESIGN CENTRE", 0.4);
+    el(d, "h bigtitle", "Follow one fee", sc.lines[0].t - 0.2, "scale");
+    put(el(d, "two", "Someone swaps 100 ADA.<br><span style='color:#aaddaa'>Who earns?</span>", sc.lines[1].t + 0.2), { top: "520px" });
+    return ["", "Who earns?"];
+  },
+  rows(sc, d) {
+    el(d, "swap", "A swap of 100 ADA", sc.start + 0.1, "fade");
+    el(d, "rail", "", sc.start + 0.1, "fade");
+    const W = [["yes", "The network", "Yes, automatically"], ["", "The app", "Only if it adds a fee"], ["", "The wallet", "Only if a fee is added or shared"],
+               ["", "The data service", "Only if someone buys a plan"], ["no", "Whoever taught the user", "Almost never"]];
+    const y = i => 210 + 134 * i;
+    W.forEach(([c, n, s], i) => put(el(d, "who " + c, `${n}<span>${s}</span>`, sc.lines[i].t), { top: y(i) + "px" }));
+    moves.push({ el: el(d, "coin", "A", sc.start + 0.2, "fade"), keys: [[0, 130, 85], ...W.map((_, i) => [sc.lines[i].t - 0.3, 130, y(i) + 8])] });
+    return ["The network", "The app", "The wallet", "The data", "The teacher"];
+  },
+  close(sc, d) {
+    const a = put(el(d, "two", "<b>1</b>is automatic", sc.lines[0].t), { top: "220px" }), b = put(el(d, "two", "<b>4</b>are design decisions", at(sc,0,0.45)), { top: "480px" });
+    const z = put(el(d, "h mid", "0 ADA", sc.lines[1].t + 0.2, "scale"), { fontSize: "300px" });
+    a.outAt = b.outAt = sc.lines[1].t - 0.2; z.outAt = sc.lines[2].t - 0.2;
+    put(el(d, "h mid", "Who decides where<br>the money goes?", sc.lines[2].t + 0.2, "scale"), { fontSize: "120px" });
+    put(el(d, "mid", "design.45b.io/pages", sc.lines[2].t + 1.6), { top: "640px", fontSize: "56px", fontWeight: "700", color: "#aaddaa" });
+    return ["A design decision", "Nobody decides? Zero.", "In your product?"];
+  }
+};
+
+const scenes = CUES.scenes.map((sc, idx) => {
+  const d = el(host, "scene"); sc.el = d;
+  sc.end = idx + 1 < CUES.scenes.length ? CUES.scenes[idx + 1].start : CUES.total + 1;
+  caps.push({ t: sc.start, text: "" });
+  const c = SCN[sc.key](sc, d) || [];
+  c.forEach((x, i) => { if (x != null) caps.push({ t: i ? sc.lines[i].t : sc.start, text: x }); });
+  return sc;
+});
+const dots = document.getElementById("dots"), NDOTS = scenes.filter(s => /^s\d/.test(s.key)).length;
+for (let i = 0; i < NDOTS; i++) dots.appendChild(document.createElement("span"));
+const ease = p => p < 0 ? 0 : p > 1 ? 1 : 1 - Math.pow(1 - p, 3);
+const capt = document.getElementById("capt"); let lastCap = null;
+function draw(t) {
+  for (const sc of scenes) {
+    const vis = ease((t - sc.start) / 0.45) * (1 - ease((t - sc.end + 0.1) / 0.4));
+    sc.el.style.opacity = vis; sc.el.style.display = vis > 0 ? "" : "none";
+  }
+  for (const it of items) {
+    const p = ease((t - it.t) / 0.5);
+    let o = p;
+    if (it.el.outAt != null) o *= 1 - ease((t - it.el.outAt) / 0.4);
+    it.el.style.opacity = o;
+    it.el.style.transform = it.kind === "scale" ? `scale(${0.92 + 0.08 * p})` : it.kind === "fade" ? "" : it.kind === "grow" ? `scaleX(${p})` : `translateY(${(1 - p) * 26}px)`;
+  }
+  for (const m of moves) {
+    let [, x, y] = m.keys[0];
+    for (const [kt, kx, ky] of m.keys.slice(1)) { const p = ease((t - kt) / 0.7); x += (kx - x) * p; y += (ky - y) * p; }
+    m.el.style.left = x + "px"; m.el.style.top = y + "px";
+  }
+  let c = ""; for (const k of caps) if (t >= k.t) c = k.text;
+  if (c !== lastCap) { capt.textContent = c; lastCap = c; }
+  const cur = scenes.findIndex(s => t >= s.start && t < s.end);
+  [...dots.children].forEach((d, i) => { d.className = cur === i + 1 ? "on" : cur > i + 1 ? "done" : ""; });
+  dots.style.opacity = NDOTS > 1 && cur >= 1 && cur <= NDOTS ? 1 : 0;
+}
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById("stage").style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", fit); fit();
+// ---- player: looks like a video, is this page. Before the first play it shows the nine-section grid as its poster.
+const B = document.body, pp = document.getElementById("pp"), bar = document.getElementById("bar"),
+  fill = document.getElementById("fill"), knob = document.getElementById("knob"), tm = document.getElementById("tm"), fs = document.getElementById("fs");
+const ICON = { play: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>',
+               pause: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>' };
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const CHAPTERS = CUES.scenes.map(s => s.start);
+CHAPTERS.slice(1).forEach(c => { const i = document.createElement("i"); i.style.left = (100 * c / CUES.total) + "%"; document.getElementById("ticks").appendChild(i); });
+let lastPost = -1, idleT;
+function frame() {
+  const t = B.classList.contains("started") ? au.currentTime : POSTER;
+  draw(t);
+  const f = Math.min(1, au.currentTime / CUES.total) * 100;
+  fill.style.width = f + "%"; knob.style.left = f + "%";
+  tm.textContent = `${mmss(au.currentTime)} / ${mmss(CUES.total)}`;
+  // tell the page around us where we are, for its chapter buttons (same origin)
+  const q = Math.floor(au.currentTime * 4) + (au.paused ? 0 : 0.5);
+  if (q !== lastPost && parent !== window) { lastPost = q; parent.postMessage({ kbhv: 1, t: au.currentTime, playing: !au.paused }, location.origin); }
+  requestAnimationFrame(frame);
+}
+function play() { B.classList.add("started"); const p = au.play(); if (p && p.catch) p.catch(() => {}); }
+function pause() { au.pause(); }
+function toggle() { au.paused ? play() : pause(); }
+function seek(t, go) { B.classList.add("started"); au.currentTime = Math.max(0, Math.min(CUES.total - 0.05, t)); if (go) play(); wake(); }
+function setIcon() { const on = !au.paused; B.classList.toggle("playing", on); pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute("aria-label", on ? "Pause" : "Play"); }
+au.addEventListener("play", setIcon); au.addEventListener("pause", setIcon); au.addEventListener("ended", setIcon); setIcon();
+function wake() { B.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => B.classList.add("idle"), 2500); }
+addEventListener("pointermove", wake); addEventListener("pointerdown", wake);
+document.getElementById("big").onclick = play;
+document.getElementById("stage").onclick = toggle;
+pp.onclick = toggle;
+function fitFs() { fs.hidden = !document.fullscreenEnabled; }
+fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+fitFs();
+function posAt(e) { const r = document.getElementById("track").getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * CUES.total; }
+bar.addEventListener("pointerdown", e => { bar.setPointerCapture(e.pointerId); seek(posAt(e)); bar.onpointermove = ev => seek(posAt(ev)); });
+bar.addEventListener("pointerup", () => { bar.onpointermove = null; });
+addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowRight") seek(au.currentTime + 5);
+  else if (e.key === "ArrowLeft") seek(au.currentTime - 5);
+  else if (e.key === "Home") seek(0);
+  else if ((e.key === "f" || e.key === "F") && document.fullscreenEnabled) fs.onclick();
+});
+// the page around us calls these directly (same origin), inside the click, so iOS lets the audio start
+window.player = { seek, play, pause, toggle, chapters: CHAPTERS, get time() { return au.currentTime; }, get paused() { return au.paused; } };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

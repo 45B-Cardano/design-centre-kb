@@ -1,0 +1,63 @@
+{
+ "intro": [
+  "Beyond user-centric design.",
+  "User-centric design asks whether one screen is usable.",
+  "This article asks bigger questions. Are we building the right product? Does it hold together across wallets, people and years? And does it stay safe when someone tries to trick the user?",
+  "Here is a quick tour of its nine sections."
+ ],
+ "s1": [
+  "One.",
+  "Process and strategy.",
+  "These frameworks work before the screen, deciding what is worth building at all.",
+  "Think Double Diamond, Jobs to be Done, Lean UX, and service blueprints that find the seams between app, wallet and the real world."
+ ],
+ "s2": [
+  "Two.",
+  "Behavior and cognition.",
+  "How people actually decide.",
+  "Mental models, cognitive load, friction placed on purpose before irreversible actions, and trust that is neither blind nor fearful."
+ ],
+ "s3": [
+  "Three.",
+  "Accessibility and inclusion.",
+  "Seed phrases, tiny differences between addresses, and wallet pop-ups that time out, all shut people out.",
+  "The article covers accessibility guidelines, slow connections and low-end phones, and plain, local language."
+ ],
+ "s4": [
+  "Four.",
+  "Content design and UX writing.",
+  "Much of what goes wrong in Web three is a language problem: screens show ledger internals instead of what will happen.",
+  "Clear writing, and one vocabulary everywhere, becomes a safety layer."
+ ],
+ "s5": [
+  "Five.",
+  "Ethics and safety.",
+  "Removing deceptive patterns, showing a readable preview before anything is signed, and designing on the assumption that attackers will clone your frontend."
+ ],
+ "s6": [
+  "Six.",
+  "Design systems and design ops for small teams.",
+  "Design tokens, and light habits that let one or two designers support teams made up mostly of developers."
+ ],
+ "s7": [
+  "Seven.",
+  "Research in pseudonymous and decentralized communities.",
+  "Remote testing without revealing who you are, the public ledger as behavioral data, handled with care, and co-design through community calls and on-chain governance."
+ ],
+ "s8": [
+  "Eight.",
+  "Web three native shifts.",
+  "Passkeys and seedless onboarding, programmable wallets, and intents, with a look at where Cardano stands on each."
+ ],
+ "s9": [
+  "Nine.",
+  "Design in the AI era.",
+  "AI speeds up research and prototyping, and generative interfaces are on the way.",
+  "But nothing that moves value should rest on a generated interface alone. That still needs a human."
+ ],
+ "outro": [
+  "So where do we start?",
+  "This article points to three directions: content design for Cardano's ledger model and Hydra, service blueprints, and safety with seedless onboarding.",
+  "Pick the section that matches the problem in front of you, and come to a call to tell us what is missing."
+ ]
+}

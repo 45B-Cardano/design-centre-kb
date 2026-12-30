@@ -1,0 +1,5 @@
+.sec { position:absolute; left:120px; right:120px; top:110px; height:760px; }
+.sec .top { display:flex; gap:40px; align-items:flex-start; }
+.sec .num { position:static; flex:none; } .sec .stitle { position:static; width:auto; font-size:100px; }
+.sec .sub { position:static; margin-top:14px; }
+.sec .chips { position:static; margin-top:44px; }

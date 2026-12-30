@@ -12,6 +12,10 @@ The content is under the [Apache 2.0 licence](https://github.com/45B-Cardano/des
 
 We review every change before it goes in. Accepted ones appear here the next time we publish the site.
 
+## Run your own copy
+
+The repository has everything to run this knowledgebase on your computer or host it on your own site: the articles, images, videos and audio, and the code that makes the videos. The steps are in [its README](https://github.com/45B-Cardano/design-centre-kb#run-it-yourself).
+
 ## Why this part is open
 
 The knowledgebase was funded by the Cardano community through Project Catalyst, and it is meant to be used, corrected and built on. It gets better when designers and builders add what they have learned. Every change is also public, so anyone can see how it grew from one milestone to the next.
@@ -22,6 +26,6 @@ The rest of design.45b.io is run by 45B internally:
 
 - **Interventions.** Projects share unreleased designs and private material with us. We publish the results on [Interventions](/interventions ':ignore').
 - **Calls and recordings.** They involve the people who take part, so we handle the editing and publishing. You can watch them on [Past calls](/calls ':ignore').
-- **The site itself.** The code behind the pages, sign-in and videos is shared with 45B's other sites and maintained by our team.
+- **The rest of the site.** Sign-in, the calls area and the code around them are shared with 45B's other sites and maintained by our team.
 
 If something there needs fixing, [tell us](https://45b.io/#links) and we'll take care of it.

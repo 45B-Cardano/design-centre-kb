@@ -1,0 +1,61 @@
+/* 45b-core 0.3.0 - the three web faces, self-hosted (no Google Fonts: a
+ * visitor's IP never leaves for a font, and headings never depend on a third
+ * party loading). Served as /assets/45b-fonts.css; the files sit beside it in
+ * fonts/ (vendored by 45b-core/bin/vendor.sh), so the URLs below are relative
+ * and work under any prefix (45b.io/crm included).
+ *
+ *   Audiowide 400       page titles and display headings (h1, hero, card titles)
+ *   Saira SemiBold 600  h2 and smaller
+ *   Chivo 100-900       body, roman and italic (variable)
+ *
+ * All three are SIL OFL 1.1; the licences travel with the files
+ * (fonts/*-OFL.txt). Masters: HQ notes/45b-design/fonts/.
+ */
+@font-face {
+  font-family: "Audiowide";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/Audiowide-Regular.ttf") format("truetype");
+}
+
+/* Saira SemiBold, split as Google serves it, so a page in Latin script
+   fetches only the 14 KB file. */
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/Saira-SemiBold-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Saira";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/Saira-SemiBold-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Chivo, the variable font 45b.io serves: every weight from one file. */
+@font-face {
+  font-family: "Chivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Chivo-VariableFont_wght.ttf") format("truetype-variations"),
+       url("fonts/Chivo-VariableFont_wght.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Chivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Chivo-Italic-VariableFont_wght.ttf") format("truetype-variations"),
+       url("fonts/Chivo-Italic-VariableFont_wght.ttf") format("truetype");
+}

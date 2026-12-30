@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  The knowledgebase, standalone: serve this folder with any web server and open it.
+      npx docsify-cli serve .
+  Docsify renders pages/*.md in the browser. The live site, design.45b.io/pages/, wraps the same
+  pages in its own header; this file and assets/local.js are only for running it elsewhere.
+  Keep <nav> out of this page: Docsify takes the first one over.
+-->
+<html lang="en" data-no-badge>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardano Design Centre knowledgebase</title>
+<meta name="description" content="Design, UI/UX and product thinking on Cardano.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple-dark.css">
+<link rel="stylesheet" href="assets/kb.css">
+<link rel="stylesheet" href="assets/kb-design.css">
+<script src="assets/45b-ui.js" defer></script>
+<script>
+  /* English only for now: stops kb.js from looking for a translated tree. */
+  try { if (!/(?:^|;\s*)l45b_ui=/.test(document.cookie)) document.cookie = 'l45b_ui=en; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
+</script>
+</head>
+<body>
+
+<header class="kbbar">
+  <a class="kbbrand" href="#/"><span>Cardano Design Centre</span></a>
+  <div class="kbnav" role="navigation" aria-label="Site">
+    <a href="https://design.45b.io/pages/">Live site</a>
+    <a href="https://github.com/45B-Cardano/design-centre-kb">GitHub</a>
+  </div>
+</header>
+
+<div id="app">Loading the knowledgebase…</div>
+
+<script>
+window.$docsify = {
+  name: '', repo: '',
+  basePath: 'pages/',
+  loadSidebar: true, loadNavbar: false, subMaxLevel: 0,
+  auto2top: true, relativePath: true, routerMode: 'hash',
+  search: { depth: 3, placeholder: 'Search', noData: 'No results.' },
+  toc: { tocMaxLevel: 3, target: 'h2, h3' },
+  plugins: [],
+};
+</script>
+<script src="assets/moved.js"></script>
+<script src="assets/local.js"></script>
+<script src="assets/kb.js"></script>
+<script src="assets/kb-video-scroll.js"></script>
+<script src="assets/kb-hvideo.js"></script>
+<script src="assets/kb-copy.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/js/docsify-themeable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify-plugin-toc@1.3.1/dist/docsify-plugin-toc.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+</body>
+</html>
