@@ -1,10 +1,36 @@
-# Cardano Design Centre knowledgebase
+<p align="center">
+  <a href="https://45b.io"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/45b-logo-on-dark.svg">
+    <img src=".github/images/45b-logo-on-light.svg" alt="45B - Cardano Enablement" width="300">
+  </picture></a>
+</p>
 
-Articles and resources about design, UI/UX and product thinking on Cardano, by 45B - Cardano Enablement. Read it at **https://design.45b.io/pages/**.
+<h1 align="center">Cardano Design Centre knowledgebase</h1>
 
-It is plain markdown, rendered in the browser by [Docsify](https://docsify.js.org/). The Design Centre is funded by [Project Catalyst](https://projectcatalyst.io/funds/13/cardano-open-ecosystem/45b-cardano-design-center-to-supporting-projects) (Fund 13, project #1300014).
+<p align="center">
+  Articles and resources about design, UI/UX and product thinking on Cardano.<br>
+  <a href="https://design.45b.io/pages/"><b>Read it</b></a> · <a href="https://design.45b.io">Design Centre</a> · <a href="https://design.45b.io/calls">Calls</a> · <a href="https://design.45b.io/interventions">Interventions</a> · <a href="https://links.45b.io">Connect with 45B</a>
+</p>
+
+<p align="center">
+  <a href="https://projectcatalyst.io/funds/13/cardano-open-ecosystem/45b-cardano-design-center-to-supporting-projects"><img src=".github/images/project-catalyst.png" alt="Project Catalyst" width="36"></a><br>
+  <sub>Funded by <a href="https://projectcatalyst.io/funds/13/cardano-open-ecosystem/45b-cardano-design-center-to-supporting-projects">Project Catalyst</a>, Fund 13, project #1300014</sub>
+</p>
+
+## Come and explore the Design Centre
+
+This knowledgebase is one part of the [Cardano Design Centre](https://design.45b.io), run by 45B - Cardano Enablement. The rest is open to you too:
+
+- **[Calls](https://design.45b.io/calls):** open conversations about design and products on Cardano. Watch or listen to the past ones, and [join the next](https://meet.45b.io/calendar/design).
+- **[Interventions](https://design.45b.io/interventions):** our hands-on design work with a number of Cardano apps, from research and identity to UI/UX and user testing.
+
+**You can help make these apps better.** If you use apps, you already know enough: no design or technical experience needed. Open the [interventions page](https://design.45b.io/interventions), sign in, and tell us what you think of the products there. Please come and give it a try!
+
+We want this to be a long-standing exercise in collaboration across the ecosystem, well beyond the funded project. Builders, designers and everyday users are all welcome: **[connect with 45B](https://links.45b.io)**.
 
 ## The articles, by Catalyst milestone
+
+The articles are plain markdown, rendered in the browser by [Docsify](https://docsify.js.org/).
 
 | Milestone | New article | Also delivered | What changed |
 |---|---|---|---|
@@ -56,4 +82,4 @@ The rest of design.45b.io (call recordings, sign-in, our work with supported pro
 
 [Apache License 2.0](LICENSE), for the text, images and everything else in this repository. You may use, change and share it, commercially too, as long as you include the licence and the `NOTICE` file and say what you changed. Contributions come in under the same licence.
 
-It does not cover 45B's name and logos, the outside sources the articles quote and link to, or the fonts in `assets/fonts/`, which are under the SIL Open Font License (texts beside them).
+It does not cover the names and logos of 45B and Project Catalyst, the outside sources the articles quote and link to, or the fonts in `assets/fonts/`, which are under the SIL Open Font License (texts beside them).
